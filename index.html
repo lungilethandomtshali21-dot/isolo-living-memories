@@ -1,0 +1,554 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isolo Living Memories</title>
+
+<script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f7f3eb;
+  color: #302b25;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 26px;
+  text-align: center;
+  border-bottom: 1px solid #d9cbb5;
+}
+
+.brand {
+  font-family: Georgia, serif;
+  font-size: 26px;
+  letter-spacing: 4px;
+}
+
+.subtitle {
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: #987a4e;
+  margin-top: 8px;
+}
+
+main {
+  max-width: 520px;
+  margin: auto;
+  padding: 25px;
+  text-align: center;
+}
+
+.hero {
+  width: 100%;
+  border-radius: 5px;
+  box-shadow: 0 12px 35px #0002;
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-size: 36px;
+  font-weight: normal;
+  line-height: 1.15;
+}
+
+p {
+  color: #766b5d;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.eyebrow {
+  color: #a68b60;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 25px;
+}
+
+button {
+  cursor: pointer;
+  font-size: 14px;
+  border: none;
+  padding: 17px;
+  border-radius: 4px;
+}
+
+.primary {
+  background: #302b25;
+  color: white;
+  width: 100%;
+  margin-top: 15px;
+}
+
+.secondary {
+  background: transparent;
+  border: 1px solid #b7a17c;
+  color: #302b25;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.steps {
+  display: flex;
+  justify-content: space-around;
+  margin: 30px 0;
+  font-size: 12px;
+  color: #8a775d;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  font-size: 11px;
+  color: #8a775d;
+}
+
+#arContainer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #111;
+  overflow: hidden;
+}
+
+#arContainer a-scene {
+  width: 100%;
+  height: 100%;
+}
+
+#arControls {
+  position: absolute;
+  bottom: 20px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  z-index: 110;
+}
+
+#arControls button {
+  background: #f7f3eb;
+  color: #302b25;
+  padding: 12px 16px;
+}
+
+#status {
+  position: absolute;
+  top: 20px;
+  left: 15px;
+  right: 15px;
+  padding: 15px;
+  text-align: center;
+  background: #000b;
+  color: white;
+  border-radius: 8px;
+  z-index: 110;
+  font-size: 13px;
+}
+
+#player {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #171513;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 20px;
+}
+
+#player video {
+  width: 100%;
+  max-width: 850px;
+  max-height: 75vh;
+}
+
+#player button {
+  margin-top: 20px;
+  background: #f7f3eb;
+}
+
+#errorMessage {
+  color: #a33c32;
+  font-size: 13px;
+}
+
+button:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">ISOLO</div>
+  <div class="subtitle">LIVING MEMORIES</div>
+</header>
+
+<main>
+
+  <img class="hero"
+       src="./memory.jpg"
+       alt="Your personalised memory">
+
+  <div class="eyebrow">YOUR MOMENT. YOUR STORY.</div>
+
+  <h1>Some memories deserve more than a photograph.</h1>
+
+  <p>
+    Every piece holds a memory.
+    Complete your puzzle and watch your
+    special moment come back to life.
+  </p>
+
+  <div class="steps">
+    <span>01 · BUILD</span>
+    <span>02 · SCAN</span>
+    <span>03 · RELIVE</span>
+  </div>
+
+  <button id="startButton"
+          class="primary"
+          onclick="startAR()">
+    Activate My Memory
+  </button>
+
+  <button class="secondary"
+          onclick="openVideo()">
+    Watch Memory Without AR
+  </button>
+
+  <p id="errorMessage"></p>
+
+  <p>
+    One purchase. No recurring subscription fees.
+  </p>
+
+</main>
+
+<footer>
+  ISOLO PRINTX · LIVING MEMORIES<br><br>
+  isoloprintx.com
+</footer>
+
+<div id="arContainer">
+
+  <a-scene
+    id="arScene"
+    mindar-image="
+      imageTargetSrc: ./targets.mind;
+      autoStart: false;
+      uiLoading: no;
+      uiScanning: no;
+      uiError: no;
+    "
+    color-space="sRGB"
+    renderer="colorManagement: true; alpha: true"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false"
+    embedded>
+
+    <a-assets timeout="15000">
+
+      <video
+        id="memoryVideo"
+        src="./memory.mp4"
+        preload="auto"
+        muted
+        playsinline
+        webkit-playsinline>
+      </video>
+
+    </a-assets>
+
+    <a-camera
+      position="0 0 0"
+      look-controls="enabled: false">
+    </a-camera>
+
+    <a-entity
+      id="imageTarget"
+      mindar-image-target="targetIndex: 0">
+
+      <a-video
+        src="#memoryVideo"
+        position="0 0 0.01"
+        width="1"
+        height="0.707"
+        material="shader: flat">
+      </a-video>
+
+    </a-entity>
+
+  </a-scene>
+
+  <div id="status">
+    Point your camera at your completed puzzle.
+  </div>
+
+  <div id="arControls">
+    <button onclick="togglePlay()" id="playButton">
+      Pause
+    </button>
+    <button onclick="toggleSound()" id="soundButton">
+      Sound On
+    </button>
+    <button onclick="openVideo()">
+      Fullscreen
+    </button>
+    <button onclick="closeAR()">
+      Exit
+    </button>
+  </div>
+
+</div>
+
+<div id="player">
+
+  <video id="fullVideo"
+         src="./memory.mp4"
+         controls
+         playsinline
+         preload="metadata">
+  </video>
+
+  <button onclick="closeVideo()">
+    Return to My Memory
+  </button>
+
+</div>
+
+<script>
+
+const scene = document.getElementById("arScene");
+const target = document.getElementById("imageTarget");
+const video = document.getElementById("memoryVideo");
+const fullVideo = document.getElementById("fullVideo");
+const statusText = document.getElementById("status");
+const container = document.getElementById("arContainer");
+const startButton = document.getElementById("startButton");
+
+let arRunning = false;
+let starting = false;
+let targetVisible = false;
+let userPaused = false;
+
+function sceneReady() {
+  return new Promise(resolve => {
+    if (scene.hasLoaded) {
+      resolve();
+    } else {
+      scene.addEventListener(
+        "loaded", resolve, { once: true }
+      );
+    }
+  });
+}
+
+async function startAR() {
+
+  if (starting || arRunning) return;
+
+  const error = document.getElementById("errorMessage");
+  error.textContent = "";
+
+  if (!window.isSecureContext ||
+      !navigator.mediaDevices?.getUserMedia) {
+    error.textContent =
+      "Camera access requires a supported browser and HTTPS.";
+    return;
+  }
+
+  starting = true;
+  startButton.disabled = true;
+  userPaused = false;
+  targetVisible = false;
+
+  try {
+
+    const response = await fetch("./targets.mind");
+
+    if (!response.ok) {
+      throw new Error("Image target file is missing.");
+    }
+
+    video.muted = true;
+
+    await video.play().catch(() => {});
+    video.pause();
+
+    container.style.display = "block";
+
+    statusText.textContent = "Starting your camera...";
+
+    await sceneReady();
+
+    const system = scene.systems["mindar-image-system"];
+
+    await system.start();
+
+    arRunning = true;
+
+    statusText.textContent = targetVisible
+      ? "Your memory is unlocked."
+      : "Point your camera at your completed puzzle.";
+
+  } catch (err) {
+
+    console.error(err);
+
+    try {
+      scene.systems["mindar-image-system"]?.stop();
+    } catch (_) {}
+
+    video.pause();
+    container.style.display = "none";
+
+    error.textContent =
+      "Unable to start AR. Check camera permissions and " +
+      "make sure the image target and video are uploaded.";
+
+  } finally {
+    starting = false;
+    startButton.disabled = false;
+  }
+}
+
+target.addEventListener("targetFound", () => {
+
+  targetVisible = true;
+
+  statusText.textContent =
+    "Your memory is unlocked.";
+
+  if (!userPaused) {
+    video.play().catch(() => {
+      statusText.textContent =
+        "Memory found. Tap Play to watch.";
+      document.getElementById("playButton")
+        .textContent = "Play";
+    });
+  }
+
+});
+
+target.addEventListener("targetLost", () => {
+
+  targetVisible = false;
+  video.pause();
+
+  statusText.textContent =
+    "Point your camera back at the puzzle.";
+
+});
+
+function togglePlay() {
+
+  if (video.paused) {
+
+    userPaused = false;
+
+    if (!targetVisible) {
+      statusText.textContent =
+        "Find your puzzle to resume playback.";
+      return;
+    }
+
+    video.play().catch(() => {
+      statusText.textContent =
+        "Unable to play video. Try fullscreen.";
+    });
+
+  } else {
+    userPaused = true;
+    video.pause();
+  }
+}
+
+video.addEventListener("play", () => {
+  document.getElementById("playButton")
+    .textContent = "Pause";
+});
+
+video.addEventListener("pause", () => {
+  document.getElementById("playButton")
+    .textContent = "Play";
+});
+
+function toggleSound() {
+
+  video.muted = !video.muted;
+
+  document.getElementById("soundButton")
+    .textContent = video.muted
+    ? "Sound On"
+    : "Sound Off";
+
+}
+
+function closeAR() {
+
+  video.pause();
+
+  if (arRunning) {
+    try {
+      scene.systems["mindar-image-system"].stop();
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
+  arRunning = false;
+  targetVisible = false;
+  container.style.display = "none";
+}
+
+function openVideo() {
+
+  const currentTime = video.currentTime || 0;
+
+  closeAR();
+
+  document.getElementById("player")
+    .style.display = "flex";
+
+  if (fullVideo.readyState >= 1) {
+    fullVideo.currentTime = currentTime;
+  }
+
+  fullVideo.play().catch(() => {});
+
+}
+
+function closeVideo() {
+
+  fullVideo.pause();
+
+  document.getElementById("player")
+    .style.display = "none";
+
+}
+
+window.addEventListener("pagehide", () => {
+  closeAR();
+  fullVideo.pause();
+});
+
+</script>
+
+</body>
+</html>
