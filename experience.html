@@ -149,6 +149,27 @@ button:disabled {
   overflow-wrap: anywhere;
 }
 
+.lighting-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f1ece2;
+  padding: 14px;
+  margin-top: 20px;
+  border-radius: 6px;
+}
+
+.lighting-option input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--gold);
+}
+
+.lighting-option label {
+  margin: 0;
+  line-height: 1.5;
+}
+
 #arContainer {
   display: none;
   position: fixed;
@@ -169,19 +190,48 @@ button:disabled {
   height: 100%;
 }
 
-#status {
+.ar-header {
   position: absolute;
-  top: max(20px, env(safe-area-inset-top));
+  top: max(16px, env(safe-area-inset-top));
   left: 15px;
   right: 15px;
-  padding: 16px;
-  background: #151515c9;
+  z-index: 120;
+  text-align: center;
+  pointer-events: none;
+}
+
+.ar-brand {
+  font-family: Georgia, serif;
+  color: #fff;
+  font-size: 18px;
+  letter-spacing: 5px;
+  text-shadow: 0 2px 8px #000;
+}
+
+.ar-subtitle {
+  color: #e4c997;
+  font-size: 9px;
+  letter-spacing: 3px;
+  margin-top: 5px;
+  text-shadow: 0 2px 8px #000;
+}
+
+#status {
+  margin-top: 18px;
+  padding: 13px;
+  background: #151515b0;
   backdrop-filter: blur(10px);
   color: white;
   text-align: center;
   border-radius: 8px;
-  font-size: 13px;
-  z-index: 120;
+  font-size: 12px;
+}
+
+#lightStatus {
+  margin-top: 8px;
+  color: #e4c997;
+  font-size: 11px;
+  text-shadow: 0 2px 8px #000;
 }
 
 .controls {
@@ -198,24 +248,94 @@ button:disabled {
 
 .controls button {
   width: auto;
-  background: var(--cream);
-  color: var(--ink);
-  padding: 12px 16px;
-  border-radius: 5px;
+  background: #252525d9;
+  color: #fff;
+  border: 1px solid #ffffff30;
+  padding: 13px 16px;
+  border-radius: 30px;
   font-size: 12px;
   margin: 0;
+  backdrop-filter: blur(10px);
+}
+
+.controls button.active {
+  background: var(--gold);
+  color: var(--ink);
+  border-color: var(--gold);
 }
 
 #scanGuide {
   position: absolute;
-  width: 62%;
-  height: 48%;
-  left: 19%;
-  top: 24%;
-  border: 2px dashed #ffffff70;
-  border-radius: 10px;
+  width: 66%;
+  height: 49%;
+  left: 17%;
+  top: 25%;
   pointer-events: none;
   z-index: 110;
+}
+
+.corner {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-color: #e6c58d;
+  border-style: solid;
+  border-width: 0;
+}
+
+.tl {
+  top: 0;
+  left: 0;
+  border-top-width: 3px;
+  border-left-width: 3px;
+}
+
+.tr {
+  top: 0;
+  right: 0;
+  border-top-width: 3px;
+  border-right-width: 3px;
+}
+
+.bl {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 3px;
+  border-left-width: 3px;
+}
+
+.br {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 3px;
+  border-right-width: 3px;
+}
+
+.scan-line {
+  position: absolute;
+  left: 5%;
+  width: 90%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #e6c58d,
+    transparent
+  );
+  box-shadow: 0 0 14px #e6c58d;
+  animation: scan 3s infinite ease-in-out;
+}
+
+@keyframes scan {
+  0%, 100% {
+    top: 5%;
+    opacity: .4;
+  }
+
+  50% {
+    top: 95%;
+    opacity: 1;
+  }
 }
 
 #tapPlay {
@@ -356,6 +476,28 @@ footer {
            id="targetInput"
            accept=".mind">
 
+    <div class="lighting-option">
+
+      <input type="checkbox"
+             id="autoLight"
+             checked>
+
+      <label for="autoLight">
+
+        <strong style="font-size:14px">
+          Automatic flashlight
+        </strong>
+
+        <br>
+
+        <span style="font-size:11px;color:#797469">
+          Illuminate your photograph when scanning.
+        </span>
+
+      </label>
+
+    </div>
+
     <p>
       Your media remains on your device.
       No photograph or video is uploaded.
@@ -394,9 +536,6 @@ footer {
 
 </main>
 
-<!-- Persistent video element.
-     Prepared before AR starts. -->
-
 <div id="mediaHost">
 
   <video id="arMemoryVideo"
@@ -409,16 +548,37 @@ footer {
 
 </div>
 
-<!-- Augmented reality interface -->
+<!-- AR INTERFACE -->
 
 <div id="arContainer">
 
   <div id="sceneMount"></div>
 
-  <div id="scanGuide"></div>
+  <div class="ar-header">
 
-  <div id="status" role="status">
-    Starting your camera...
+    <div class="ar-brand">ISOLO</div>
+
+    <div class="ar-subtitle">
+      LIVING MEMORIES
+    </div>
+
+    <div id="status" role="status">
+      Starting your camera...
+    </div>
+
+    <div id="lightStatus"></div>
+
+  </div>
+
+  <div id="scanGuide">
+
+    <div class="corner tl"></div>
+    <div class="corner tr"></div>
+    <div class="corner bl"></div>
+    <div class="corner br"></div>
+
+    <div class="scan-line"></div>
+
   </div>
 
   <button id="tapPlay">
@@ -429,6 +589,10 @@ footer {
 
     <button id="playButton">
       Play
+    </button>
+
+    <button id="lightButton" disabled>
+      Light Off
     </button>
 
     <button id="soundButton">
@@ -451,7 +615,7 @@ footer {
 
 </div>
 
-<!-- Standard video player -->
+<!-- STANDARD VIDEO PLAYER -->
 
 <div id="player">
 
@@ -492,6 +656,7 @@ let videoReady = false;
 
 let scene = null;
 let activeSystem = null;
+
 let videoTexture = null;
 let videoMaterial = null;
 let videoGeometry = null;
@@ -507,9 +672,14 @@ let textureFrame = null;
 
 let logs = [];
 
-/* ----------------------------------
-   DIAGNOSTICS
----------------------------------- */
+/* FLASHLIGHT VARIABLES */
+
+let cameraTrack = null;
+let torchSupported = false;
+let torchEnabled = false;
+let torchBusy = false;
+
+/* DIAGNOSTICS */
 
 function log(message) {
 
@@ -517,7 +687,7 @@ function log(message) {
 
   logs.push(time + " — " + message);
 
-  if (logs.length > 30) {
+  if (logs.length > 40) {
     logs.shift();
   }
 
@@ -533,9 +703,7 @@ function setStatus(message) {
   log(message);
 }
 
-/* ----------------------------------
-   MEDIA MANAGEMENT
----------------------------------- */
+/* MEDIA MANAGEMENT */
 
 function replaceURL(oldURL, file) {
 
@@ -578,9 +746,7 @@ function updateReady() {
   }
 }
 
-/* ----------------------------------
-   PHOTOGRAPH
----------------------------------- */
+/* PHOTOGRAPH */
 
 $("photoInput").addEventListener("change", event => {
 
@@ -636,9 +802,7 @@ $("photoInput").addEventListener("change", event => {
 
 });
 
-/* ----------------------------------
-   VIDEO
----------------------------------- */
+/* VIDEO */
 
 $("videoInput").addEventListener("change", event => {
 
@@ -718,9 +882,7 @@ $("videoInput").addEventListener("change", event => {
 
 });
 
-/* ----------------------------------
-   MINDAR TARGET
----------------------------------- */
+/* MINDAR TARGET */
 
 $("targetInput").addEventListener("change", event => {
 
@@ -744,9 +906,7 @@ $("targetInput").addEventListener("change", event => {
 
 });
 
-/* ----------------------------------
-   WAIT FOR EVENTS
----------------------------------- */
+/* WAIT FOR EVENTS */
 
 function waitForEvent(
   element,
@@ -787,9 +947,265 @@ function waitForEvent(
 
 }
 
-/* ----------------------------------
-   VIDEO TEXTURE
----------------------------------- */
+/* FIND EXISTING AR CAMERA TRACK */
+
+function findCameraTrack() {
+
+  const candidates = [];
+
+  if (activeSystem?.video) {
+
+    candidates.push(activeSystem.video);
+
+  }
+
+  document.querySelectorAll("video")
+    .forEach(video => {
+
+      if (
+        video !== arVideo &&
+        video !== fullVideo
+      ) {
+
+        candidates.push(video);
+
+      }
+
+    });
+
+  for (const video of candidates) {
+
+    const stream = video.srcObject;
+
+    if (
+      stream &&
+      typeof stream.getVideoTracks === "function"
+    ) {
+
+      const track = stream.getVideoTracks()
+        .find(item => item.readyState === "live");
+
+      if (track) {
+
+        return track;
+
+      }
+
+    }
+
+  }
+
+  return null;
+
+}
+
+/* FLASHLIGHT BUTTON */
+
+function updateLightButton() {
+
+  const button = $("lightButton");
+
+  button.disabled =
+    !torchSupported || torchBusy;
+
+  button.textContent = torchEnabled
+    ? "Light On"
+    : "Light Off";
+
+  button.classList.toggle(
+    "active",
+    torchEnabled
+  );
+
+}
+
+/* SET FLASHLIGHT */
+
+async function setTorch(enabled) {
+
+  if (
+    !cameraTrack ||
+    cameraTrack.readyState !== "live" ||
+    !torchSupported ||
+    torchBusy
+  ) {
+
+    return false;
+
+  }
+
+  const track = cameraTrack;
+  const currentSession = session;
+
+  torchBusy = true;
+
+  updateLightButton();
+
+  try {
+
+    await track.applyConstraints({
+
+      advanced: [
+        { torch: enabled }
+      ]
+
+    });
+
+    if (
+      currentSession !== session ||
+      track !== cameraTrack
+    ) {
+
+      return false;
+
+    }
+
+    const settings =
+      track.getSettings?.() || {};
+
+    torchEnabled =
+      typeof settings.torch === "boolean"
+        ? settings.torch
+        : enabled;
+
+    $("lightStatus").textContent =
+      torchEnabled
+        ? "Smart lighting active"
+        : "Smart lighting off";
+
+    log(
+      "Flashlight requested: " +
+      (enabled ? "ON" : "OFF")
+    );
+
+    if (
+      typeof settings.torch === "boolean" &&
+      settings.torch !== enabled
+    ) {
+
+      log(
+        "Browser did not apply requested torch setting."
+      );
+
+      return false;
+
+    }
+
+    return true;
+
+  } catch (error) {
+
+    if (currentSession === session) {
+
+      $("lightStatus").textContent =
+        "Flashlight could not be activated.";
+
+      log(
+        "Flashlight error: " +
+        error.message
+      );
+
+    }
+
+    return false;
+
+  } finally {
+
+    if (currentSession === session) {
+
+      torchBusy = false;
+
+      updateLightButton();
+
+    }
+
+  }
+
+}
+
+/* INITIALISE SMART LIGHTING */
+
+async function initialiseLighting(
+  currentSession
+) {
+
+  cameraTrack = findCameraTrack();
+
+  torchSupported = false;
+  torchEnabled = false;
+  torchBusy = false;
+
+  if (
+    currentSession !== session ||
+    !cameraTrack
+  ) {
+
+    log("Camera track unavailable for lighting.");
+
+    updateLightButton();
+
+    return;
+
+  }
+
+  try {
+
+    const capabilities =
+      cameraTrack.getCapabilities?.() || {};
+
+    torchSupported =
+      capabilities.torch === true ||
+      (
+        Array.isArray(capabilities.torch) &&
+        capabilities.torch.includes(true)
+      );
+
+  } catch (error) {
+
+    log(
+      "Unable to detect flashlight: " +
+      error.message
+    );
+
+  }
+
+  updateLightButton();
+
+  if (!torchSupported) {
+
+    $("lightStatus").textContent =
+      "Automatic light unavailable on this browser.";
+
+    log("Flashlight control not supported.");
+
+    return;
+
+  }
+
+  log("Flashlight control supported.");
+
+  if ($("autoLight").checked) {
+
+    await setTorch(true);
+
+  } else {
+
+    $("lightStatus").textContent =
+      "Smart lighting off";
+
+  }
+
+}
+
+/* MANUAL FLASHLIGHT CONTROL */
+
+$("lightButton").onclick = () => {
+
+  setTorch(!torchEnabled);
+
+};
+
+/* VIDEO TEXTURE */
 
 function createVideoMesh(target) {
 
@@ -812,11 +1228,6 @@ function createVideoMesh(target) {
       THREE.sRGBEncoding;
 
   }
-
-  /*
-    Preserve the video's proportions
-    by cropping it to fill the photograph.
-  */
 
   const videoAspect =
     arVideo.videoWidth /
@@ -876,9 +1287,7 @@ function createVideoMesh(target) {
 
 }
 
-/* ----------------------------------
-   CONTINUOUS TEXTURE UPDATES
----------------------------------- */
+/* CONTINUOUS TEXTURE UPDATES */
 
 function updateVideoTexture() {
 
@@ -902,9 +1311,7 @@ function updateVideoTexture() {
 
 }
 
-/* ----------------------------------
-   PLAYBACK
----------------------------------- */
+/* PLAYBACK */
 
 async function playMemory() {
 
@@ -918,6 +1325,8 @@ async function playMemory() {
 
   }
 
+  const currentSession = session;
+
   userPaused = false;
 
   arVideo.muted = !soundEnabled;
@@ -926,9 +1335,16 @@ async function playMemory() {
 
     await arVideo.play();
 
+    if (currentSession !== session) {
+
+      return;
+
+    }
+
     if (!targetVisible || userPaused) {
 
       arVideo.pause();
+
       return;
 
     }
@@ -942,6 +1358,8 @@ async function playMemory() {
     log("Inline AR video playback started.");
 
   } catch (error) {
+
+    if (currentSession !== session) return;
 
     log(
       "Playback blocked: " + error.message
@@ -959,9 +1377,7 @@ async function playMemory() {
 
 }
 
-/* ----------------------------------
-   START AR
----------------------------------- */
+/* START AR */
 
 async function startAR() {
 
@@ -996,7 +1412,13 @@ async function startAR() {
   userPaused = false;
   soundEnabled = false;
 
+  cameraTrack = null;
+  torchSupported = false;
+  torchEnabled = false;
+  torchBusy = false;
+
   updateReady();
+  updateLightButton();
 
   $("arContainer").style.display = "block";
   $("scanGuide").style.display = "block";
@@ -1004,18 +1426,13 @@ async function startAR() {
 
   $("soundButton").textContent = "Sound On";
   $("playButton").textContent = "Play";
+  $("lightStatus").textContent = "";
 
   setStatus("Preparing your living memory...");
 
   /*
-    IMPORTANT:
-
-    Start the actual AR video immediately
-    during the activation button gesture.
-
-    Keep it playing silently until the
-    AR camera is ready. This helps avoid
-    mobile autoplay restrictions.
+    Preserve the working V2.1
+    video preparation approach.
   */
 
   arVideo.muted = true;
@@ -1028,11 +1445,9 @@ async function startAR() {
 
   } catch (_) {}
 
-  let primingPromise;
-
   try {
 
-    primingPromise = arVideo.play();
+    const primingPromise = arVideo.play();
 
     if (primingPromise) {
 
@@ -1122,7 +1537,7 @@ async function startAR() {
 
     scene.appendChild(target);
 
-    /* Photograph recognised */
+    /* PHOTOGRAPH RECOGNISED */
 
     target.addEventListener(
       "targetFound",
@@ -1149,7 +1564,7 @@ async function startAR() {
       }
     );
 
-    /* Photograph removed */
+    /* PHOTOGRAPH REMOVED */
 
     target.addEventListener(
       "targetLost",
@@ -1231,12 +1646,6 @@ async function startAR() {
 
     arRunning = true;
 
-    /*
-      If no photograph has been detected,
-      pause the prepared video and return
-      it to the beginning.
-    */
-
     if (!targetVisible) {
 
       arVideo.pause();
@@ -1247,17 +1656,33 @@ async function startAR() {
 
     updateVideoTexture();
 
-    setStatus(
+    if (!targetVisible) {
 
-      targetVisible
+      setStatus(
+        "Point your camera at your photograph."
+      );
 
-        ? "Your memory is alive."
-
-        : "Point your camera at your photograph."
-
-    );
+    }
 
     log("AR camera successfully initialised.");
+
+    /*
+      NEW V2.2 FEATURE:
+      Use the existing MindAR camera stream.
+
+      Do not open a second camera stream.
+      This prevents camera conflicts.
+    */
+
+    initialiseLighting(currentSession)
+      .catch(error => {
+
+        log(
+          "Lighting setup error: " +
+          error.message
+        );
+
+      });
 
   } catch (error) {
 
@@ -1289,15 +1714,62 @@ async function startAR() {
 
 }
 
-/* ----------------------------------
-   STOP AR
----------------------------------- */
+/* STOP AR AND FLASHLIGHT */
 
 function closeAR() {
 
   session++;
 
   arVideo.pause();
+
+  const track = cameraTrack || findCameraTrack();
+
+  if (track) {
+
+    try {
+
+      if (track.readyState === "live") {
+
+        if (torchSupported) {
+
+          track.applyConstraints({
+
+            advanced: [
+              { torch: false }
+            ]
+
+          }).catch(() => {});
+
+        }
+
+        /*
+          Stopping the camera track also
+          releases the camera flashlight.
+        */
+
+        track.stop();
+
+      }
+
+    } catch (error) {
+
+      log(
+        "Camera shutdown: " +
+        error.message
+      );
+
+    }
+
+  }
+
+  cameraTrack = null;
+  torchEnabled = false;
+  torchSupported = false;
+  torchBusy = false;
+
+  updateLightButton();
+
+  $("lightStatus").textContent = "";
 
   if (textureFrame !== null) {
 
@@ -1368,9 +1840,7 @@ function closeAR() {
 
 }
 
-/* ----------------------------------
-   VIDEO EVENT LISTENERS
----------------------------------- */
+/* VIDEO EVENT LISTENERS */
 
 arVideo.addEventListener("play", () => {
 
@@ -1402,9 +1872,7 @@ arVideo.addEventListener("stalled", () => {
 
 });
 
-/* ----------------------------------
-   CUSTOMER CONTROLS
----------------------------------- */
+/* CUSTOMER CONTROLS */
 
 $("activateButton").onclick = startAR;
 
@@ -1466,9 +1934,7 @@ $("replayButton").onclick = () => {
 
 };
 
-/* ----------------------------------
-   STANDARD VIDEO PLAYER
----------------------------------- */
+/* STANDARD VIDEO PLAYER */
 
 function openVideo() {
 
@@ -1507,9 +1973,7 @@ $("returnButton").onclick = () => {
 
 };
 
-/* ----------------------------------
-   PAGE CLEANUP
----------------------------------- */
+/* PAGE CLEANUP */
 
 window.addEventListener("pagehide", () => {
 
@@ -1529,6 +1993,12 @@ document.addEventListener(
 
       fullVideo.pause();
 
+      if (torchEnabled) {
+
+        setTorch(false);
+
+      }
+
     } else if (
       arRunning &&
       targetVisible &&
@@ -1544,7 +2014,7 @@ document.addEventListener(
 
 updateReady();
 
-log("Isolo Living Memories AR V2.1 ready.");
+log("Isolo Living Memories AR V2.2 ready.");
 
 </script>
 
