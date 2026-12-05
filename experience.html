@@ -1,0 +1,757 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,initial-scale=1.0">
+
+<title>A Moment at the Louvre | Isolo Living Memories</title>
+
+<script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:#f7f4ed;
+  color:#292823;
+  font-family:Arial,sans-serif;
+}
+
+header{
+  text-align:center;
+  padding:25px;
+  border-bottom:1px solid #d9cdb8;
+}
+
+.logo{
+  font-family:Georgia,serif;
+  font-size:32px;
+  letter-spacing:6px;
+}
+
+.subtitle{
+  font-size:10px;
+  letter-spacing:4px;
+  color:#a58b5c;
+  margin-top:8px;
+}
+
+main{
+  max-width:520px;
+  margin:auto;
+  padding:25px;
+  text-align:center;
+}
+
+h1{
+  font-family:Georgia,serif;
+  font-size:38px;
+  font-weight:normal;
+}
+
+p{
+  font-size:14px;
+  line-height:1.7;
+  color:#797469;
+}
+
+.eyebrow{
+  color:#a58b5c;
+  font-size:10px;
+  letter-spacing:3px;
+  margin-top:25px;
+}
+
+.photo{
+  width:100%;
+  max-height:440px;
+  object-fit:contain;
+  display:none;
+  border:8px solid #fffdf9;
+  box-shadow:0 10px 30px #0002;
+}
+
+.panel{
+  background:#fffdf9;
+  border:1px solid #ddd5c6;
+  padding:22px;
+  margin:20px 0;
+  text-align:left;
+}
+
+label{
+  display:block;
+  font-size:13px;
+  margin:15px 0 8px;
+}
+
+input{
+  width:100%;
+  font-size:12px;
+}
+
+button,.button{
+  display:block;
+  width:100%;
+  border:0;
+  padding:17px;
+  background:#292823;
+  color:white;
+  font-size:14px;
+  cursor:pointer;
+  margin-top:12px;
+  text-decoration:none;
+  text-align:center;
+}
+
+.secondary{
+  background:transparent;
+  border:1px solid #b39765;
+  color:#292823;
+}
+
+button:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+}
+
+#message{
+  font-size:13px;
+  color:#92784e;
+  overflow-wrap:anywhere;
+}
+
+#arContainer{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#111;
+  overflow:hidden;
+  z-index:100;
+}
+
+#arContainer a-scene{
+  width:100%;
+  height:100%;
+}
+
+#status{
+  position:absolute;
+  top:20px;
+  left:15px;
+  right:15px;
+  background:#000b;
+  color:white;
+  padding:16px;
+  text-align:center;
+  border-radius:8px;
+  font-size:13px;
+  z-index:120;
+}
+
+.controls{
+  position:absolute;
+  bottom:25px;
+  left:10px;
+  right:10px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+  z-index:120;
+}
+
+.controls button{
+  width:auto;
+  background:#f7f4ed;
+  color:#292823;
+  padding:12px 16px;
+  border-radius:5px;
+}
+
+#player{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#171513;
+  z-index:200;
+  padding:20px;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+}
+
+#player video{
+  width:100%;
+  max-height:75vh;
+}
+
+footer{
+  padding:25px;
+  text-align:center;
+  color:#a58b5c;
+  font-size:11px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">ISOLO</div>
+  <div class="subtitle">LIVING MEMORIES</div>
+</header>
+
+<main>
+
+  <div class="eyebrow">THE TRAVEL COLLECTION</div>
+
+  <h1>A Moment at the Louvre</h1>
+
+  <p>Abu Dhabi · United Arab Emirates</p>
+
+  <img id="photoPreview" class="photo"
+       alt="Your Louvre memory">
+
+  <p>
+    Some memories deserve more than a photograph.
+    Scan your portrait and return to the moment.
+  </p>
+
+  <div class="panel">
+
+    <strong>Private prototype setup</strong>
+
+    <label for="photoInput">
+      01. Select memory.jpg
+    </label>
+
+    <input type="file" id="photoInput"
+           accept="image/*">
+
+    <label for="videoInput">
+      02. Select memory.mp4
+    </label>
+
+    <input type="file" id="videoInput"
+           accept="video/mp4,video/quicktime">
+
+    <label for="targetInput">
+      03. Select targets.mind
+    </label>
+
+    <input type="file" id="targetInput"
+           accept=".mind">
+
+    <p>
+      Your files are selected locally.
+      This application does not upload them.
+    </p>
+
+  </div>
+
+  <p id="message" role="status">
+    Select all three files to begin.
+  </p>
+
+  <button id="activateButton" disabled>
+    Activate My Memory
+  </button>
+
+  <button id="watchButton"
+          class="secondary" disabled>
+    Watch Without AR
+  </button>
+
+  <a href="./index.html"
+     class="button secondary">
+    Return to Isolo Living Memories
+  </a>
+
+</main>
+
+<div id="arContainer">
+
+  <div id="sceneMount"
+       style="position:absolute;inset:0"></div>
+
+  <div id="status">
+    Starting your camera...
+  </div>
+
+  <div class="controls">
+    <button id="playButton">Pause</button>
+    <button id="soundButton">Sound On</button>
+    <button id="fullscreenButton">Fullscreen</button>
+    <button id="exitButton">Exit</button>
+  </div>
+
+</div>
+
+<div id="player">
+  <video id="fullVideo"
+         controls playsinline></video>
+
+  <button id="returnButton">
+    Return to My Memory
+  </button>
+</div>
+
+<footer>
+  ISOLO PRINTX<br><br>
+  SCAN IT. RELIVE IT.
+</footer>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+let photoURL = null;
+let videoURL = null;
+let targetURL = null;
+
+let imageRatio = 0;
+let videoReady = false;
+
+let scene = null;
+let arVideo = null;
+let arRunning = false;
+let starting = false;
+let targetVisible = false;
+let userPaused = false;
+let session = 0;
+
+function replaceURL(oldURL,file){
+  if(oldURL) URL.revokeObjectURL(oldURL);
+  return file ? URL.createObjectURL(file) : null;
+}
+
+function updateReady(){
+
+  const ready = Boolean(
+    photoURL && videoURL && targetURL &&
+    imageRatio > 0 && videoReady
+  );
+
+  $("activateButton").disabled =
+    !ready || starting || arRunning;
+
+  $("watchButton").disabled = !videoReady;
+
+  $("message").textContent = ready
+    ? "Your memory is ready to activate."
+    : "Select all three valid files to begin.";
+}
+
+$("photoInput").addEventListener("change",e=>{
+
+  imageRatio = 0;
+
+  photoURL = replaceURL(
+    photoURL,e.target.files[0]
+  );
+
+  const img = $("photoPreview");
+
+  img.style.display = "none";
+
+  if(!photoURL){
+    updateReady();
+    return;
+  }
+
+  img.onload = ()=>{
+    imageRatio =
+      img.naturalHeight / img.naturalWidth;
+
+    img.style.display = "block";
+    updateReady();
+  };
+
+  img.onerror = ()=>{
+    imageRatio = 0;
+    updateReady();
+    $("message").textContent =
+      "Unable to open the photograph.";
+  };
+
+  img.src = photoURL;
+  updateReady();
+});
+
+$("videoInput").addEventListener("change",e=>{
+
+  videoReady = false;
+
+  videoURL = replaceURL(
+    videoURL,e.target.files[0]
+  );
+
+  const video = $("fullVideo");
+
+  video.pause();
+
+  if(!videoURL){
+    video.removeAttribute("src");
+    video.load();
+    updateReady();
+    return;
+  }
+
+  video.onloadedmetadata = ()=>{
+    videoReady = true;
+    updateReady();
+  };
+
+  video.onerror = ()=>{
+    videoReady = false;
+    updateReady();
+    $("message").textContent =
+      "Unable to play this video. Try MP4.";
+  };
+
+  video.src = videoURL;
+  updateReady();
+});
+
+$("targetInput").addEventListener("change",e=>{
+
+  const file = e.target.files[0];
+
+  targetURL = replaceURL(
+    targetURL,
+    file && file.name.toLowerCase().endsWith(".mind")
+      ? file : null
+  );
+
+  updateReady();
+});
+
+function waitForEvent(element,event,timeout){
+
+  return new Promise((resolve,reject)=>{
+
+    const timer = setTimeout(()=>{
+      element.removeEventListener(event,handler);
+      reject(new Error("Timed out: "+event));
+    },timeout);
+
+    function handler(){
+      clearTimeout(timer);
+      resolve();
+    }
+
+    element.addEventListener(
+      event,handler,{once:true}
+    );
+  });
+}
+
+async function startAR(){
+
+  if(starting || arRunning) return;
+
+  if(!window.isSecureContext ||
+     !navigator.mediaDevices?.getUserMedia){
+
+    $("message").textContent =
+      "Camera access requires HTTPS and a compatible browser.";
+
+    return;
+  }
+
+  if(!window.AFRAME){
+    $("message").textContent =
+      "AR libraries could not load. Check your internet.";
+    return;
+  }
+
+  starting = true;
+  const currentSession = ++session;
+
+  updateReady();
+
+  $("arContainer").style.display = "block";
+  $("status").textContent = "Starting your camera...";
+
+  targetVisible = false;
+  userPaused = false;
+
+  try{
+
+    scene = document.createElement("a-scene");
+
+    scene.setAttribute("embedded","");
+    scene.setAttribute("vr-mode-ui","enabled: false");
+
+    scene.setAttribute(
+      "device-orientation-permission-ui",
+      "enabled: false"
+    );
+
+    scene.setAttribute(
+      "renderer",
+      "colorManagement: true; alpha: true"
+    );
+
+    scene.setAttribute(
+      "mindar-image",
+      "imageTargetSrc: "+targetURL+
+      "; autoStart: false"+
+      "; uiLoading: no"+
+      "; uiScanning: no"+
+      "; uiError: no"
+    );
+
+    const assets = document.createElement("a-assets");
+
+    assets.setAttribute("timeout","10000");
+
+    arVideo = document.createElement("video");
+
+    arVideo.id = "arMemoryVideo";
+    arVideo.src = videoURL;
+    arVideo.muted = true;
+    arVideo.playsInline = true;
+    arVideo.preload = "auto";
+
+    arVideo.setAttribute("playsinline","");
+    arVideo.setAttribute("webkit-playsinline","");
+
+    assets.appendChild(arVideo);
+    scene.appendChild(assets);
+
+    const camera = document.createElement("a-camera");
+
+    camera.setAttribute("position","0 0 0");
+
+    camera.setAttribute(
+      "look-controls","enabled: false"
+    );
+
+    scene.appendChild(camera);
+
+    const target = document.createElement("a-entity");
+
+    target.setAttribute(
+      "mindar-image-target","targetIndex: 0"
+    );
+
+    const plane = document.createElement("a-video");
+
+    plane.setAttribute("src","#arMemoryVideo");
+    plane.setAttribute("width","1");
+    plane.setAttribute("height",String(imageRatio));
+    plane.setAttribute("position","0 0 0.01");
+    plane.setAttribute("material","shader: flat");
+
+    target.appendChild(plane);
+    scene.appendChild(target);
+
+    target.addEventListener("targetFound",()=>{
+
+      if(currentSession !== session) return;
+
+      targetVisible = true;
+
+      $("status").textContent =
+        "Your memory is unlocked.";
+
+      if(!userPaused){
+
+        arVideo.play().catch(()=>{
+
+          $("status").textContent =
+            "Memory found. Tap Play.";
+
+          $("playButton").textContent = "Play";
+        });
+      }
+    });
+
+    target.addEventListener("targetLost",()=>{
+
+      if(currentSession !== session) return;
+
+      targetVisible = false;
+      arVideo.pause();
+
+      $("status").textContent =
+        "Point your camera back at the photograph.";
+    });
+
+    arVideo.addEventListener("play",()=>{
+      $("playButton").textContent = "Pause";
+    });
+
+    arVideo.addEventListener("pause",()=>{
+      $("playButton").textContent = "Play";
+    });
+
+    $("soundButton").textContent = "Sound On";
+
+    const loaded = waitForEvent(scene,"loaded",25000);
+
+    $("sceneMount").appendChild(scene);
+
+    await loaded;
+
+    if(currentSession !== session) return;
+
+    const system =
+      scene.systems["mindar-image-system"];
+
+    if(!system){
+      throw new Error("MindAR could not initialise.");
+    }
+
+    const ready = waitForEvent(scene,"arReady",30000);
+
+    await Promise.all([
+      Promise.resolve(system.start()),
+      ready
+    ]);
+
+    if(currentSession !== session){
+      system.stop();
+      return;
+    }
+
+    arRunning = true;
+
+    $("status").textContent = targetVisible
+      ? "Your memory is unlocked."
+      : "Point your camera at your Louvre photograph.";
+
+  }catch(err){
+
+    if(currentSession !== session) return;
+
+    console.error(err);
+
+    closeAR();
+
+    $("message").textContent =
+      "Unable to start AR. Check camera permissions, "+
+      "internet connection and targets.mind. "+
+      err.message;
+
+  }finally{
+
+    if(currentSession === session){
+      starting = false;
+      updateReady();
+    }
+  }
+}
+
+function closeAR(){
+
+  session++;
+
+  if(arVideo) arVideo.pause();
+
+  if(scene){
+
+    try{
+      scene.systems["mindar-image-system"]?.stop();
+    }catch(err){
+      console.error(err);
+    }
+
+    scene.remove();
+  }
+
+  $("sceneMount").replaceChildren();
+
+  scene = null;
+  arVideo = null;
+  arRunning = false;
+  starting = false;
+  targetVisible = false;
+
+  $("arContainer").style.display = "none";
+
+  updateReady();
+}
+
+$("activateButton").onclick = startAR;
+
+$("exitButton").onclick = closeAR;
+
+$("playButton").onclick = ()=>{
+
+  if(!arVideo) return;
+
+  if(arVideo.paused){
+
+    userPaused = false;
+
+    if(!targetVisible){
+      $("status").textContent =
+        "Find your photograph to resume.";
+      return;
+    }
+
+    arVideo.play().catch(()=>{
+      $("status").textContent =
+        "Unable to play. Try fullscreen.";
+    });
+
+  }else{
+    userPaused = true;
+    arVideo.pause();
+  }
+};
+
+$("soundButton").onclick = ()=>{
+
+  if(!arVideo) return;
+
+  arVideo.muted = !arVideo.muted;
+
+  $("soundButton").textContent =
+    arVideo.muted ? "Sound On" : "Sound Off";
+};
+
+function openVideo(){
+
+  const time = arVideo?.currentTime || 0;
+
+  closeAR();
+
+  $("player").style.display = "flex";
+
+  const video = $("fullVideo");
+
+  if(video.readyState >= 1){
+    video.currentTime = time;
+  }
+
+  video.play().catch(()=>{});
+}
+
+$("watchButton").onclick = openVideo;
+
+$("fullscreenButton").onclick = openVideo;
+
+$("returnButton").onclick = ()=>{
+
+  $("fullVideo").pause();
+  $("player").style.display = "none";
+};
+
+window.addEventListener("pagehide",()=>{
+
+  closeAR();
+  $("fullVideo").pause();
+});
+
+</script>
+
+</body>
+</html>
