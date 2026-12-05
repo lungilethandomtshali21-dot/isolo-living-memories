@@ -4,550 +4,1407 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Isolo Living Memories</title>
+<title>Isolo Living Memories | Memories That Come Alive</title>
+<meta name="description" content="Transform your favourite photograph into a personalised 180-piece augmented reality puzzle. Build it. Scan it. Relive it.">
 
-<script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
-* {
-  box-sizing: border-box;
+:root {
+  --cream: #f7f4ed;
+  --white: #fffdf9;
+  --ink: #292823;
+  --gold: #b39765;
+  --muted: #797469;
+  --line: #ddd5c6;
+  --dark: #252820;
 }
 
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  background: #f7f3eb;
-  color: #302b25;
-  font-family: Arial, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: "DM Sans", Arial, sans-serif;
 }
 
-header {
-  padding: 26px;
-  text-align: center;
-  border-bottom: 1px solid #d9cbb5;
-}
-
-.brand {
-  font-family: Georgia, serif;
-  font-size: 26px;
-  letter-spacing: 4px;
-}
-
-.subtitle {
-  font-size: 10px;
-  letter-spacing: 5px;
-  color: #987a4e;
-  margin-top: 8px;
-}
-
-main {
-  max-width: 520px;
-  margin: auto;
-  padding: 25px;
-  text-align: center;
-}
-
-.hero {
-  width: 100%;
-  border-radius: 5px;
-  box-shadow: 0 12px 35px #0002;
+h1,h2,h3,p { margin-top: 0; }
+h1,h2,h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 500;
 }
 
 h1 {
-  font-family: Georgia, serif;
-  font-size: 36px;
-  font-weight: normal;
-  line-height: 1.15;
+  font-size: clamp(48px,6vw,86px);
+  line-height: 1.08;
+  letter-spacing: -2px;
+  margin-bottom: 24px;
 }
 
-p {
-  color: #766b5d;
-  line-height: 1.7;
-  font-size: 14px;
+h2 {
+  font-size: clamp(32px,4vw,49px);
+  line-height: 1.2;
+}
+
+p { line-height: 1.8; color: var(--muted); }
+a { color: inherit; text-decoration: none; }
+button,input,select,textarea { font: inherit; }
+button,a,input,select,textarea { -webkit-tap-highlight-color: transparent; }
+
+.announcement {
+  background: var(--dark);
+  color: var(--cream);
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 2px;
+  padding: 12px;
+}
+
+header {
+  background: var(--cream);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+nav {
+  max-width: 1320px;
+  margin: auto;
+  padding: 20px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 32px;
+  letter-spacing: 5px;
+  line-height: 1;
+}
+
+.logo small {
+  display: block;
+  font-family: "DM Sans", sans-serif;
+  font-size: 8px;
+  letter-spacing: 4px;
+  margin-top: 9px;
+  color: var(--gold);
+}
+
+.navlinks {
+  display: flex;
+  gap: 26px;
+  align-items: center;
+  font-size: 13px;
+}
+
+.navlinks a:hover { color: var(--gold); }
+
+.btn {
+  display: inline-block;
+  background: var(--ink);
+  color: white;
+  border: 1px solid var(--ink);
+  padding: 17px 26px;
+  font-size: 13px;
+  letter-spacing: .5px;
+  cursor: pointer;
+  text-align: center;
+  transition: .2s;
+}
+
+.btn:hover { background: #49483e; }
+.btn-outline {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--gold);
+}
+.btn-outline:hover { background: #e9e0d1; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+.wrap {
+  max-width: 1320px;
+  margin: auto;
+  padding: 85px 5%;
 }
 
 .eyebrow {
-  color: #a68b60;
+  color: var(--gold);
   font-size: 10px;
+  font-weight: 700;
   letter-spacing: 3px;
-  margin-top: 25px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
 }
 
-button {
-  cursor: pointer;
-  font-size: 14px;
-  border: none;
-  padding: 17px;
-  border-radius: 4px;
+.hero {
+  min-height: 640px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 55px;
 }
 
-.primary {
-  background: #302b25;
-  color: white;
-  width: 100%;
-  margin-top: 15px;
-}
-
-.secondary {
-  background: transparent;
-  border: 1px solid #b7a17c;
-  color: #302b25;
-  width: 100%;
-  margin-top: 12px;
-}
-
-.steps {
+.hero p { max-width: 500px; font-size: 16px; }
+.hero-actions {
   display: flex;
-  justify-content: space-around;
-  margin: 30px 0;
-  font-size: 12px;
-  color: #8a775d;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
 }
 
-footer {
+.hero-art {
+  min-height: 490px;
+  position: relative;
+  background: linear-gradient(135deg,#d5c7b0,#ede4d5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 40px;
+}
+
+.hero-art::before {
+  content: "";
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: #ffffff35;
+  border-radius: 50%;
+  top: -150px;
+  right: -80px;
+}
+
+.product-box {
+  position: relative;
+  width: 88%;
+  max-width: 370px;
+  padding: 32px 22px 24px;
+  background: #fffaf0;
+  border: 1px solid #c3ad86;
+  box-shadow: 18px 22px 0 #a7977d,
+              25px 40px 45px #53432d40;
+  transform: rotate(-7deg);
   text-align: center;
-  padding: 25px;
-  font-size: 11px;
-  color: #8a775d;
 }
 
-#arContainer {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: #111;
+.product-box h3 {
+  font-size: 30px;
+  margin: 10px 0;
+}
+
+.product-photo {
+  width: 100%;
+  aspect-ratio: 1.414;
+  position: relative;
+  background:
+    radial-gradient(circle at 75% 22%,#fff4ca 0 8%,transparent 9%),
+    linear-gradient(155deg,#c4d3cc 0 40%,#e2caa2 41% 65%,#92795b 66%);
   overflow: hidden;
 }
 
-#arContainer a-scene {
+.product-photo img {
   width: 100%;
   height: 100%;
+  object-fit: cover;
 }
 
-#arControls {
+.puzzle-lines {
   position: absolute;
-  bottom: 20px;
-  left: 10px;
-  right: 10px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  z-index: 110;
-}
-
-#arControls button {
-  background: #f7f3eb;
-  color: #302b25;
-  padding: 12px 16px;
-}
-
-#status {
-  position: absolute;
-  top: 20px;
-  left: 15px;
-  right: 15px;
-  padding: 15px;
-  text-align: center;
-  background: #000b;
-  color: white;
-  border-radius: 8px;
-  z-index: 110;
-  font-size: 13px;
-}
-
-#player {
-  display: none;
-  position: fixed;
   inset: 0;
-  z-index: 200;
-  background: #171513;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.product-spec {
+  margin-top: 16px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.art-caption {
+  position: absolute;
+  bottom: 12px;
+  right: 16px;
+  font-size: 10px;
+  color: #675a48;
+}
+
+.trust {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 25px 5%;
+  text-align: center;
+  gap: 20px;
+}
+
+.trust strong { font-size: 12px; font-weight: 500; }
+.center { text-align: center; }
+.center p { max-width: 650px; margin: auto; }
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 35px;
+  margin-top: 50px;
+}
+
+.step {
+  border-top: 1px solid var(--gold);
+  padding: 30px 0;
+}
+
+.step-number {
+  font-family: Georgia,serif;
+  font-size: 48px;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+
+.step h3 { font-size: 27px; }
+
+.occasions {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.occasion {
+  min-height: 230px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  cursor: pointer;
+  border: 1px solid #0000000d;
+  transition: transform .2s;
+}
+
+.occasion:hover { transform: translateY(-4px); }
+.occasion h3 { font-size: 29px; margin-bottom: 8px; }
+.occasion p { font-size: 13px; margin: 0; }
+.occasion span { font-size: 35px; margin-bottom: auto; }
+.wedding { background: #e8ddd1; }
+.travel { background: #d9e1d7; }
+.birthday { background: #e9d6ca; }
+.anniversary { background: #dfd8e2; }
+.graduation { background: #e4ddc6; }
+.family { background: #d9dcd0; }
+
+.experience {
+  background: var(--dark);
+  color: var(--cream);
+}
+
+.experience p { color: #c8c6b9; }
+.experience-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.demo-screen {
+  border: 1px solid #ffffff30;
+  min-height: 330px;
+  background: #191b16;
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  flex-direction: column;
-  padding: 20px;
+  text-align: center;
+  padding: 30px;
 }
 
-#player video {
+.demo-screen img,.demo-screen video {
   width: 100%;
-  max-width: 850px;
-  max-height: 75vh;
+  max-height: 350px;
+  object-fit: contain;
 }
 
-#player button {
+.play-circle {
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  width: 75px;
+  height: 75px;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  margin-bottom: 20px;
+  color: var(--gold);
+}
+
+.order-layout {
+  display: grid;
+  grid-template-columns: 1.4fr .85fr;
+  gap: 35px;
+  align-items: start;
+  margin-top: 40px;
+}
+
+.panel {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 30px;
+}
+
+.panel h3 { font-size: 26px; }
+.field { margin-bottom: 20px; }
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+
+input:not([type=checkbox]):not([type=file]),
+select,textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  padding: 14px;
+  background: var(--white);
+  color: var(--ink);
+  border-radius: 0;
+}
+
+input:focus,select:focus,textarea:focus {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+textarea { min-height: 90px; resize: vertical; }
+
+.upload {
+  position: relative;
+  border: 1px dashed var(--gold);
+  background: #f7f3ea;
+  text-align: center;
+  padding: 25px 15px;
+  margin-bottom: 15px;
+}
+
+.upload input {
+  width: 100%;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+.upload small {
+  color: var(--muted);
+  display: block;
+  margin-top: 8px;
+}
+
+.preview {
+  width: 100%;
+  max-height: 280px;
+  object-fit: contain;
+  margin-top: 15px;
+  display: none;
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.7;
+  margin-top: 16px;
+}
+
+.check input {
+  accent-color: var(--ink);
+  margin-top: 5px;
+}
+
+.summary { position: sticky; top: 115px; }
+
+.price {
+  font-family: "Playfair Display",Georgia,serif;
+  font-size: 56px;
+  margin: 15px 0 5px;
+}
+
+.includes {
+  list-style: none;
+  padding: 0;
+  margin: 25px 0;
+}
+
+.includes li {
+  padding: 10px 0;
+  font-size: 13px;
+  border-bottom: 1px solid var(--line);
+}
+
+.includes li::before {
+  content: "✓";
+  color: var(--gold);
+  margin-right: 10px;
+}
+
+.amount {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  padding: 10px 0;
+}
+
+.total {
+  font-weight: 700;
+  border-top: 1px solid var(--line);
+  font-size: 17px;
+  margin-top: 10px;
+  padding-top: 15px;
+}
+
+.full { width: 100%; }
+.note { font-size: 11px; line-height: 1.7; }
+
+#orderResult {
+  display: none;
+  padding: 20px;
+  border: 1px solid var(--gold);
+  background: #f0eadf;
   margin-top: 20px;
-  background: #f7f3eb;
+  white-space: pre-wrap;
+  font-size: 13px;
+  line-height: 1.8;
 }
 
-#errorMessage {
-  color: #a33c32;
+#formError { color: #a23e32; font-size: 13px; }
+
+.partner {
+  background: #e6ddce;
+  text-align: center;
+}
+
+.partner p { max-width: 650px; margin: 0 auto 25px; }
+
+.faq { max-width: 850px; margin: auto; }
+
+details {
+  border-bottom: 1px solid var(--line);
+  padding: 20px 0;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+details p { margin: 15px 0 0; font-size: 14px; }
+
+footer {
+  background: var(--dark);
+  color: var(--cream);
+  padding: 55px 5%;
+}
+
+.footer-grid {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+}
+
+footer p,footer a {
+  color: #c8c6b9;
   font-size: 13px;
 }
 
-button:disabled {
-  opacity: .55;
-  cursor: wait;
+footer a { display: block; margin: 12px 0; }
+
+.copyright {
+  max-width: 1200px;
+  margin: 35px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid #ffffff25;
+  font-size: 11px;
+  color: #c8c6b9;
+}
+
+#menuButton {
+  display: none;
+  border: none;
+  background: transparent;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+@media(max-width:800px) {
+  .hero,.experience-grid,.order-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .wrap { padding: 55px 5%; }
+  .hero { min-height: auto; }
+  .hero-art { min-height: 360px; padding: 35px; }
+  .trust { grid-template-columns: 1fr 1fr; }
+  .steps { grid-template-columns: 1fr; gap: 0; }
+  .occasions { grid-template-columns: 1fr 1fr; }
+  .occasion { padding: 20px; min-height: 200px; }
+  .occasion h3 { font-size: 23px; }
+  .summary { position: static; }
+  .panel { padding: 22px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid > div:first-child { grid-column: 1/-1; }
+
+  #menuButton { display: block; }
+
+  .navlinks {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: var(--cream);
+    padding: 25px;
+    border-bottom: 1px solid var(--line);
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .navlinks.open { display: flex; }
 }
 </style>
 </head>
 
 <body>
 
+<div class="announcement">
+  PERSONALISED IN SOUTH AFRICA · MADE FOR YOUR MEMORIES
+</div>
+
 <header>
-  <div class="brand">ISOLO</div>
-  <div class="subtitle">LIVING MEMORIES</div>
+  <nav>
+    <a href="#" class="logo">
+      ISOLO
+      <small>LIVING MEMORIES</small>
+    </a>
+
+    <button id="menuButton" aria-label="Toggle navigation"
+      aria-expanded="false">☰</button>
+
+    <div class="navlinks" id="navlinks">
+      <a href="#how">How It Works</a>
+      <a href="#occasions">Occasions</a>
+      <a href="#experience">Experience AR</a>
+      <a href="#partners">Partnerships</a>
+      <a href="#create" class="btn">Create Your Memory</a>
+    </div>
+  </nav>
 </header>
 
-<main>
+<section class="wrap hero">
 
-  <img class="hero"
-       src="./memory.jpg"
-       alt="Your personalised memory">
+  <div>
+    <div class="eyebrow">A new way to remember</div>
 
-  <div class="eyebrow">YOUR MOMENT. YOUR STORY.</div>
+    <h1>Life moves on.<br>Memories live on.</h1>
 
-  <h1>Some memories deserve more than a photograph.</h1>
+    <p>
+      Transform your favourite photograph into a
+      beautifully personalised puzzle. Complete it,
+      scan it and watch your special moment come alive.
+    </p>
 
-  <p>
-    Every piece holds a memory.
-    Complete your puzzle and watch your
-    special moment come back to life.
-  </p>
+    <div class="hero-actions">
+      <a href="#create" class="btn">
+        Create Your Memory — R499
+      </a>
+      <a href="#experience" class="btn btn-outline">
+        Discover the Experience
+      </a>
+    </div>
+
+    <p class="note" style="margin-top:20px">
+      180 pieces · Once-off payment · No subscription fees
+    </p>
+  </div>
+
+  <div class="hero-art">
+    <div class="product-box">
+      <div class="eyebrow">ISOLO LIVING MEMORIES</div>
+
+      <div class="product-photo">
+        <img id="heroPhoto" alt="Sample puzzle artwork"
+             style="display:none">
+        <svg id="puzzleLines" class="puzzle-lines"
+             viewBox="0 0 300 212"
+             preserveAspectRatio="none">
+        </svg>
+      </div>
+
+      <h3>Your Beautiful Story</h3>
+      <div class="product-spec">
+        180 PIECES · PERSONALISED AR PUZZLE
+      </div>
+    </div>
+
+    <div class="art-caption">Packaging concept</div>
+  </div>
+
+</section>
+
+<div class="trust">
+  <strong>Made Personal</strong>
+  <strong>No App Download</strong>
+  <strong>No Subscription Fees</strong>
+  <strong>South African Brand</strong>
+</div>
+
+<section class="wrap" id="how">
+
+  <div class="center">
+    <div class="eyebrow">The experience</div>
+    <h2>More than a puzzle.</h2>
+    <p>
+      Three simple steps to reconnect with
+      the moments that matter.
+    </p>
+  </div>
 
   <div class="steps">
-    <span>01 · BUILD</span>
-    <span>02 · SCAN</span>
-    <span>03 · RELIVE</span>
+
+    <div class="step">
+      <div class="step-number">01</div>
+      <h3>Build it.</h3>
+      <p>
+        Piece together your personalised
+        180-piece photograph puzzle.
+      </p>
+    </div>
+
+    <div class="step">
+      <div class="step-number">02</div>
+      <h3>Scan it.</h3>
+      <p>
+        Open your unique activation link
+        and point your smartphone camera
+        at the completed puzzle.
+      </p>
+    </div>
+
+    <div class="step">
+      <div class="step-number">03</div>
+      <h3>Relive it.</h3>
+      <p>
+        Watch your personal video appear
+        over your photograph through
+        augmented reality.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="wrap" id="occasions">
+
+  <div class="center">
+    <div class="eyebrow">Every chapter matters</div>
+    <h2>Made for life's moments.</h2>
+    <p>
+      From extraordinary adventures to
+      the everyday moments you never want to forget.
+    </p>
   </div>
 
-  <button id="startButton"
-          class="primary"
-          onclick="startAR()">
-    Activate My Memory
-  </button>
+  <div class="occasions">
 
-  <button class="secondary"
-          onclick="openVideo()">
-    Watch Memory Without AR
-  </button>
+    <a class="occasion wedding" href="#create"
+       data-occasion="Wedding">
+      <span>♡</span>
+      <h3>Weddings</h3>
+      <p>Relive the day you said yes.</p>
+    </a>
 
-  <p id="errorMessage"></p>
+    <a class="occasion travel" href="#create"
+       data-occasion="Travel">
+      <span>✧</span>
+      <h3>Travel</h3>
+      <p>Return to your favourite destination.</p>
+    </a>
 
-  <p>
-    One purchase. No recurring subscription fees.
-  </p>
+    <a class="occasion birthday" href="#create"
+       data-occasion="Birthday">
+      <span>✳</span>
+      <h3>Birthdays</h3>
+      <p>Celebrate another beautiful chapter.</p>
+    </a>
 
-</main>
+    <a class="occasion anniversary" href="#create"
+       data-occasion="Anniversary">
+      <span>∞</span>
+      <h3>Anniversaries</h3>
+      <p>Remember the moments you share.</p>
+    </a>
+
+    <a class="occasion graduation" href="#create"
+       data-occasion="Graduation">
+      <span>☆</span>
+      <h3>Graduations</h3>
+      <p>Celebrate how far you have come.</p>
+    </a>
+
+    <a class="occasion family" href="#create"
+       data-occasion="Family">
+      <span>❋</span>
+      <h3>Family</h3>
+      <p>Keep your favourite people close.</p>
+    </a>
+
+  </div>
+</section>
+
+<section class="experience" id="experience">
+  <div class="wrap experience-grid">
+
+    <div>
+      <div class="eyebrow">The living memory experience</div>
+      <h2>From a photograph to a moment in motion.</h2>
+
+      <p>
+        Our augmented reality technology connects
+        a physical keepsake with your digital memory.
+      </p>
+
+      <p>
+        Our first demonstration, A Moment in Abu Dhabi,
+        will showcase how a travel photograph can
+        reveal a personal video.
+      </p>
+
+      <button class="btn"
+        style="background:#b39765;color:#252820;border:0"
+        onclick="document.getElementById('demoInput').click()">
+        Preview With Your Own Video
+      </button>
+
+      <input type="file" id="demoInput"
+             accept="video/mp4,video/quicktime,video/webm"
+             hidden>
+
+      <p class="note" style="margin-top:15px">
+        Local video preview. AR camera demonstration
+        will be available after integration.
+      </p>
+    </div>
+
+    <div class="demo-screen" id="demoScreen">
+      <div id="demoPlaceholder">
+        <div class="play-circle">▶</div>
+        <h3>A Moment in Abu Dhabi</h3>
+        <p>Our first living memory demonstration.</p>
+      </div>
+
+      <video id="demoVideo" controls playsinline
+             style="display:none"></video>
+    </div>
+
+  </div>
+</section>
+
+<section class="wrap" id="create">
+
+  <div class="center">
+    <div class="eyebrow">Made exclusively for you</div>
+    <h2>Create your living memory.</h2>
+    <p>
+      Choose your photograph, select your video
+      and personalise your keepsake.
+    </p>
+  </div>
+
+  <div class="order-layout">
+
+    <form class="panel" id="orderForm">
+
+      <h3>01. Your story</h3>
+
+      <div class="field">
+        <label for="occasion">Occasion</label>
+        <select id="occasion" required>
+          <option>Wedding</option>
+          <option>Travel</option>
+          <option>Birthday</option>
+          <option>Anniversary</option>
+          <option>Graduation</option>
+          <option>Family</option>
+          <option>Corporate</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="memoryName">Name your memory</label>
+        <input id="memoryName" maxlength="80"
+               placeholder="e.g. A Moment in Abu Dhabi"
+               required>
+      </div>
+
+      <div class="field">
+        <label for="message">Personalised message (optional)</label>
+        <textarea id="message" maxlength="250"
+          placeholder="A special message for your keepsake"></textarea>
+      </div>
+
+      <h3>02. Your photographs and video</h3>
+
+      <div class="upload">
+        <strong>Your puzzle photograph</strong>
+        <small>JPG, PNG or WebP · Maximum 20 MB</small>
+        <input id="photoInput" type="file"
+               accept="image/jpeg,image/png,image/webp"
+               required>
+        <img id="photoPreview" class="preview"
+             alt="Selected photograph preview">
+      </div>
+
+      <div class="upload">
+        <strong>Your living memory video</strong>
+        <small>MP4 or WebM · Up to 60 seconds · 100 MB</small>
+        <input id="videoInput" type="file"
+               accept="video/mp4,video/webm"
+               required>
+        <video id="videoPreview" class="preview"
+               controls playsinline></video>
+      </div>
+
+      <p class="note">
+        Your files are previewed locally on your device.
+        This prototype does not upload or transmit them.
+      </p>
+
+      <h3>03. Personalisation</h3>
+
+      <div class="field">
+        <label for="packaging">Packaging style</label>
+        <select id="packaging">
+          <option>Classic Ivory</option>
+          <option>Champagne Gold</option>
+          <option>Charcoal Elegance</option>
+        </select>
+      </div>
+
+      <h3>04. Media permissions</h3>
+
+      <label class="check">
+        <input type="checkbox" id="productionConsent" required>
+        <span>
+          I confirm that I have the necessary rights
+          and permissions to submit these photographs
+          and videos. I authorise their processing
+          for my personalised product and AR experience.
+        </span>
+      </label>
+
+      <label class="check">
+        <input type="checkbox" id="marketingConsent">
+        <span>
+          I optionally authorise Isolo Printx to use
+          separately approved media for advertising,
+          portfolio and promotional purposes.
+          I may withdraw permission for future use.
+        </span>
+      </label>
+
+      <p class="note">
+        Additional authorisation may be required
+        for media containing other people or children.
+      </p>
+
+      <p id="formError" role="alert"></p>
+
+      <button class="btn full" type="submit">
+        Preview My Order
+      </button>
+
+      <div id="orderResult" role="status"></div>
+
+    </form>
+
+    <aside class="panel summary">
+
+      <div class="eyebrow">Your personalised keepsake</div>
+      <h3>The Living Memories Edition</h3>
+
+      <div class="price">R499</div>
+      <p class="note">Once-off purchase</p>
+
+      <ul class="includes">
+        <li>A4 personalised puzzle</li>
+        <li>180 puzzle pieces</li>
+        <li>Personalised photograph</li>
+        <li>Video experience up to 60 seconds</li>
+        <li>Augmented reality activation</li>
+        <li>Personalised packaging</li>
+        <li>One artwork revision</li>
+        <li>No recurring subscription fees</li>
+      </ul>
+
+      <label class="check">
+        <input type="checkbox" id="extraPuzzle">
+        Additional identical puzzle — R199
+      </label>
+
+      <div class="amount">
+        <span>Base product</span>
+        <span>R499.00</span>
+      </div>
+
+      <div class="amount">
+        <span>Additional items</span>
+        <span id="extrasAmount">R0.00</span>
+      </div>
+
+      <div class="amount total">
+        <span>Order total</span>
+        <span id="totalAmount">R499.00</span>
+      </div>
+
+      <div class="amount">
+        <span>Proposed 70% deposit</span>
+        <span id="depositAmount">R349.30</span>
+      </div>
+
+      <div class="amount">
+        <span>Remaining balance</span>
+        <span id="balanceAmount">R149.70</span>
+      </div>
+
+      <p class="note">
+        Delivery is quoted separately. Ongoing
+        digital access is subject to service
+        availability and final customer terms.
+      </p>
+
+      <p class="note">
+        Order preview only. Payments and order
+        submission are not enabled yet.
+      </p>
+
+    </aside>
+  </div>
+</section>
+
+<section class="partner" id="partners">
+  <div class="wrap">
+
+    <div class="eyebrow">Let's create together</div>
+    <h2>Beautiful memories. Better partnerships.</h2>
+
+    <p>
+      Are you a photographer, videographer,
+      wedding planner or event professional?
+      Discover a new way to deliver unforgettable
+      experiences to your clients.
+    </p>
+
+    <a class="btn btn-outline" href="#create">
+      Explore Our Product
+    </a>
+
+    <p class="note" style="margin-top:15px">
+      Partner registration will open at launch.
+    </p>
+
+  </div>
+</section>
+
+<section class="wrap" id="faq">
+
+  <div class="center">
+    <div class="eyebrow">Good to know</div>
+    <h2>Frequently asked questions.</h2>
+  </div>
+
+  <div class="faq">
+
+    <details>
+      <summary>Do I need to download an app?</summary>
+      <p>
+        The planned AR experience runs through a
+        compatible smartphone browser using your
+        unique activation link.
+      </p>
+    </details>
+
+    <details>
+      <summary>How big is my puzzle?</summary>
+      <p>
+        Our standard edition is an A4-sized,
+        180-piece personalised puzzle.
+      </p>
+    </details>
+
+    <details>
+      <summary>Can I use any photograph?</summary>
+      <p>
+        We assess photographs for print quality
+        and AR compatibility before production.
+        Some photographs may require an alternative
+        image or adjusted design.
+      </p>
+    </details>
+
+    <details>
+      <summary>How long can my video be?</summary>
+      <p>
+        The standard R499 package includes one
+        customer-supplied video up to 60 seconds.
+      </p>
+    </details>
+
+    <details>
+      <summary>Are there subscription fees?</summary>
+      <p>
+        No recurring subscription fees are planned.
+        Ongoing access will be governed by our
+        final service terms.
+      </p>
+    </details>
+
+    <details>
+      <summary>Will my photographs remain private?</summary>
+      <p>
+        Customer media will be handled through
+        private storage when the production system
+        launches. Promotional use requires
+        separate permission.
+      </p>
+    </details>
+
+    <details>
+      <summary>What if my phone cannot run AR?</summary>
+      <p>
+        Our planned experience includes a
+        standard video playback alternative.
+      </p>
+    </details>
+
+  </div>
+</section>
 
 <footer>
-  ISOLO PRINTX · LIVING MEMORIES<br><br>
-  isoloprintx.com
+  <div class="footer-grid">
+
+    <div>
+      <div class="logo">
+        ISOLO
+        <small>LIVING MEMORIES</small>
+      </div>
+
+      <p style="margin-top:20px">
+        Some memories deserve more than a photograph.
+      </p>
+
+      <p>Build it. Scan it. Relive it.</p>
+    </div>
+
+    <div>
+      <strong>Discover</strong>
+      <a href="#how">How It Works</a>
+      <a href="#occasions">Occasions</a>
+      <a href="#experience">Experience AR</a>
+    </div>
+
+    <div>
+      <strong>Isolo Printx</strong>
+      <a href="#create">Create Your Memory</a>
+      <a href="#partners">Partnerships</a>
+      <a href="#faq">Frequently Asked Questions</a>
+    </div>
+
+  </div>
+
+  <div class="copyright">
+    © <span id="year"></span> Isolo Printx.
+    All rights reserved.
+    <br><br>
+    Website prototype · isoloprintx.com
+  </div>
 </footer>
 
-<div id="arContainer">
-
-  <a-scene
-    id="arScene"
-    mindar-image="
-      imageTargetSrc: ./targets.mind;
-      autoStart: false;
-      uiLoading: no;
-      uiScanning: no;
-      uiError: no;
-    "
-    color-space="sRGB"
-    renderer="colorManagement: true; alpha: true"
-    vr-mode-ui="enabled: false"
-    device-orientation-permission-ui="enabled: false"
-    embedded>
-
-    <a-assets timeout="15000">
-
-      <video
-        id="memoryVideo"
-        src="./memory.mp4"
-        preload="auto"
-        muted
-        playsinline
-        webkit-playsinline>
-      </video>
-
-    </a-assets>
-
-    <a-camera
-      position="0 0 0"
-      look-controls="enabled: false">
-    </a-camera>
-
-    <a-entity
-      id="imageTarget"
-      mindar-image-target="targetIndex: 0">
-
-      <a-video
-        src="#memoryVideo"
-        position="0 0 0.01"
-        width="1"
-        height="0.707"
-        material="shader: flat">
-      </a-video>
-
-    </a-entity>
-
-  </a-scene>
-
-  <div id="status">
-    Point your camera at your completed puzzle.
-  </div>
-
-  <div id="arControls">
-    <button onclick="togglePlay()" id="playButton">
-      Pause
-    </button>
-    <button onclick="toggleSound()" id="soundButton">
-      Sound On
-    </button>
-    <button onclick="openVideo()">
-      Fullscreen
-    </button>
-    <button onclick="closeAR()">
-      Exit
-    </button>
-  </div>
-
-</div>
-
-<div id="player">
-
-  <video id="fullVideo"
-         src="./memory.mp4"
-         controls
-         playsinline
-         preload="metadata">
-  </video>
-
-  <button onclick="closeVideo()">
-    Return to My Memory
-  </button>
-
-</div>
-
 <script>
+const $ = id => document.getElementById(id);
 
-const scene = document.getElementById("arScene");
-const target = document.getElementById("imageTarget");
-const video = document.getElementById("memoryVideo");
-const fullVideo = document.getElementById("fullVideo");
-const statusText = document.getElementById("status");
-const container = document.getElementById("arContainer");
-const startButton = document.getElementById("startButton");
+$("year").textContent = new Date().getFullYear();
 
-let arRunning = false;
-let starting = false;
-let targetVisible = false;
-let userPaused = false;
+$("menuButton").addEventListener("click", () => {
+  const open = $("navlinks").classList.toggle("open");
+  $("menuButton").setAttribute("aria-expanded", open);
+});
 
-function sceneReady() {
-  return new Promise(resolve => {
-    if (scene.hasLoaded) {
-      resolve();
-    } else {
-      scene.addEventListener(
-        "loaded", resolve, { once: true }
-      );
-    }
+document.querySelectorAll(".navlinks a").forEach(a => {
+  a.addEventListener("click", () => {
+    $("navlinks").classList.remove("open");
+    $("menuButton").setAttribute("aria-expanded","false");
   });
+});
+
+document.querySelectorAll("[data-occasion]").forEach(card => {
+  card.addEventListener("click", () => {
+    $("occasion").value = card.dataset.occasion;
+  });
+});
+
+// Decorative puzzle seams for packaging concept.
+
+const svg = $("puzzleLines");
+const ns = "http://www.w3.org/2000/svg";
+
+function addLine(d) {
+  const path = document.createElementNS(ns,"path");
+  path.setAttribute("d",d);
+  path.setAttribute("fill","none");
+  path.setAttribute("stroke","#302b25");
+  path.setAttribute("stroke-width",".65");
+  path.setAttribute("opacity",".4");
+  svg.appendChild(path);
 }
 
-async function startAR() {
+for(let c=1;c<15;c++) {
+  const x=c*20;
+  let d=`M ${x} 0`;
+  for(let r=0;r<12;r++) {
+    const y=r*212/12;
+    const h=212/12;
+    const s=(c+r)%2===0?1:-1;
+    d+=` L ${x} ${y+h*.34}
+         C ${x+s*8} ${y+h*.24},
+           ${x+s*8} ${y+h*.76},
+           ${x} ${y+h*.66}
+         L ${x} ${y+h}`;
+  }
+  addLine(d);
+}
 
-  if (starting || arRunning) return;
+for(let r=1;r<12;r++) {
+  const y=r*212/12;
+  let d=`M 0 ${y}`;
+  for(let c=0;c<15;c++) {
+    const x=c*20;
+    const s=(c+r)%2===0?1:-1;
+    d+=` L ${x+7} ${y}
+         C ${x+5} ${y+s*8},
+           ${x+15} ${y+s*8},
+           ${x+13} ${y}
+         L ${x+20} ${y}`;
+  }
+  addLine(d);
+}
 
-  const error = document.getElementById("errorMessage");
-  error.textContent = "";
+// Local media preview only.
 
-  if (!window.isSecureContext ||
-      !navigator.mediaDevices?.getUserMedia) {
-    error.textContent =
-      "Camera access requires a supported browser and HTTPS.";
+const urls = {};
+let photoValid = false;
+let videoValid = false;
+
+function releaseURL(key) {
+  if(urls[key]) {
+    URL.revokeObjectURL(urls[key]);
+    delete urls[key];
+  }
+}
+
+function localURL(key,file) {
+  releaseURL(key);
+  urls[key]=URL.createObjectURL(file);
+  return urls[key];
+}
+
+function error(message) {
+  $("formError").textContent=message;
+}
+
+$("photoInput").addEventListener("change",event => {
+  photoValid=false;
+  error("");
+  $("photoPreview").style.display="none";
+  $("heroPhoto").style.display="none";
+  releaseURL("photo");
+
+  const file=event.target.files[0];
+  if(!file) return;
+
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)
+     || file.size>20*1024*1024) {
+    error("Please select a JPG, PNG or WebP under 20 MB.");
+    event.target.value="";
     return;
   }
 
-  starting = true;
-  startButton.disabled = true;
-  userPaused = false;
-  targetVisible = false;
+  const url=localURL("photo",file);
+  const img=$("photoPreview");
 
-  try {
+  img.onload=()=>{
+    photoValid=true;
+    img.style.display="block";
+    $("heroPhoto").src=url;
+    $("heroPhoto").style.display="block";
+  };
 
-    const response = await fetch("./targets.mind");
+  img.onerror=()=>{
+    photoValid=false;
+    error("This photograph could not be opened.");
+  };
 
-    if (!response.ok) {
-      throw new Error("Image target file is missing.");
-    }
-
-    video.muted = true;
-
-    await video.play().catch(() => {});
-    video.pause();
-
-    container.style.display = "block";
-
-    statusText.textContent = "Starting your camera...";
-
-    await sceneReady();
-
-    const system = scene.systems["mindar-image-system"];
-
-    await system.start();
-
-    arRunning = true;
-
-    statusText.textContent = targetVisible
-      ? "Your memory is unlocked."
-      : "Point your camera at your completed puzzle.";
-
-  } catch (err) {
-
-    console.error(err);
-
-    try {
-      scene.systems["mindar-image-system"]?.stop();
-    } catch (_) {}
-
-    video.pause();
-    container.style.display = "none";
-
-    error.textContent =
-      "Unable to start AR. Check camera permissions and " +
-      "make sure the image target and video are uploaded.";
-
-  } finally {
-    starting = false;
-    startButton.disabled = false;
-  }
-}
-
-target.addEventListener("targetFound", () => {
-
-  targetVisible = true;
-
-  statusText.textContent =
-    "Your memory is unlocked.";
-
-  if (!userPaused) {
-    video.play().catch(() => {
-      statusText.textContent =
-        "Memory found. Tap Play to watch.";
-      document.getElementById("playButton")
-        .textContent = "Play";
-    });
-  }
-
+  img.src=url;
 });
 
-target.addEventListener("targetLost", () => {
-
-  targetVisible = false;
+$("videoInput").addEventListener("change",event=>{
+  videoValid=false;
+  error("");
+  const video=$("videoPreview");
   video.pause();
+  video.style.display="none";
+  releaseURL("video");
 
-  statusText.textContent =
-    "Point your camera back at the puzzle.";
+  const file=event.target.files[0];
+  if(!file) return;
 
-});
+  if(!["video/mp4","video/webm"].includes(file.type)
+     || file.size>100*1024*1024) {
+    error("Please select an MP4 or WebM under 100 MB.");
+    event.target.value="";
+    return;
+  }
 
-function togglePlay() {
-
-  if (video.paused) {
-
-    userPaused = false;
-
-    if (!targetVisible) {
-      statusText.textContent =
-        "Find your puzzle to resume playback.";
+  video.onloadedmetadata=()=>{
+    if(!Number.isFinite(video.duration)
+       ||video.duration>60.5) {
+      error("Your video must be 60 seconds or shorter.");
+      videoValid=false;
+      video.removeAttribute("src");
+      video.load();
+      event.target.value="";
+      releaseURL("video");
       return;
     }
 
-    video.play().catch(() => {
-      statusText.textContent =
-        "Unable to play video. Try fullscreen.";
-    });
+    videoValid=true;
+    video.style.display="block";
+  };
 
-  } else {
-    userPaused = true;
-    video.pause();
-  }
-}
+  video.onerror=()=>{
+    videoValid=false;
+    error("This video cannot be played by your browser.");
+  };
 
-video.addEventListener("play", () => {
-  document.getElementById("playButton")
-    .textContent = "Pause";
+  video.src=localURL("video",file);
 });
 
-video.addEventListener("pause", () => {
-  document.getElementById("playButton")
-    .textContent = "Play";
-});
+$("demoInput").addEventListener("change",event=>{
+  const file=event.target.files[0];
+  if(!file) return;
 
-function toggleSound() {
-
-  video.muted = !video.muted;
-
-  document.getElementById("soundButton")
-    .textContent = video.muted
-    ? "Sound On"
-    : "Sound Off";
-
-}
-
-function closeAR() {
-
+  const video=$("demoVideo");
   video.pause();
 
-  if (arRunning) {
-    try {
-      scene.systems["mindar-image-system"].stop();
-    } catch (err) {
-      console.error(err);
-    }
-  }
+  video.onerror=()=>{
+    video.style.display="none";
+    $("demoPlaceholder").style.display="block";
+    alert("This video format could not be played.");
+  };
 
-  arRunning = false;
-  targetVisible = false;
-  container.style.display = "none";
-}
-
-function openVideo() {
-
-  const currentTime = video.currentTime || 0;
-
-  closeAR();
-
-  document.getElementById("player")
-    .style.display = "flex";
-
-  if (fullVideo.readyState >= 1) {
-    fullVideo.currentTime = currentTime;
-  }
-
-  fullVideo.play().catch(() => {});
-
-}
-
-function closeVideo() {
-
-  fullVideo.pause();
-
-  document.getElementById("player")
-    .style.display = "none";
-
-}
-
-window.addEventListener("pagehide", () => {
-  closeAR();
-  fullVideo.pause();
+  video.src=localURL("demo",file);
+  $("demoPlaceholder").style.display="none";
+  video.style.display="block";
+  video.play().catch(()=>{});
 });
 
+// Pricing
+
+const currency=n=>"R"+n.toFixed(2);
+
+function getTotal() {
+  return 499+($("extraPuzzle").checked?199:0);
+}
+
+function updatePrice() {
+  const total=getTotal();
+  const deposit=Math.round(total*70)/100;
+
+  $("extrasAmount").textContent=currency(total-499);
+  $("totalAmount").textContent=currency(total);
+  $("depositAmount").textContent=currency(deposit);
+  $("balanceAmount").textContent=currency(total-deposit);
+}
+
+$("extraPuzzle").addEventListener("change",updatePrice);
+updatePrice();
+
+// Order configuration preview.
+// No personal information is sent or stored.
+
+$("orderForm").addEventListener("submit",event=>{
+  event.preventDefault();
+  error("");
+
+  if(!photoValid || !videoValid) {
+    error("Please select a valid photograph and video.");
+    return;
+  }
+
+  if(!$("productionConsent").checked) {
+    error("Please confirm the required media permissions.");
+    return;
+  }
+
+  const name=$("memoryName").value.trim();
+
+  if(!name) {
+    error("Please enter a name for your memory.");
+    return;
+  }
+
+  const total=getTotal();
+  const deposit=Math.round(total*70)/100;
+
+  $("orderResult").textContent=
+    "YOUR MEMORY — ORDER PREVIEW\n\n"+
+    "Memory: "+name+"\n"+
+    "Occasion: "+$("occasion").value+"\n"+
+    "Packaging: "+$("packaging").value+"\n"+
+    "Message: "+($("message").value||"None")+"\n"+
+    "Puzzle: A4, 180 pieces\n"+
+    "Quantity: "+($("extraPuzzle").checked?2:1)+"\n"+
+    "Photograph: "+$("photoInput").files[0].name+"\n"+
+    "Video: "+$("videoInput").files[0].name+"\n"+
+    "Marketing permission: "+
+      ($("marketingConsent").checked?"Selected":"Not granted")+"\n\n"+
+    "Total: "+currency(total)+"\n"+
+    "Proposed deposit: "+currency(deposit)+"\n"+
+    "Balance: "+currency(total-deposit)+"\n\n"+
+    "Preview only. No order has been submitted "+
+    "and no payment has been taken.";
+
+  $("orderResult").style.display="block";
+  $("orderResult").scrollIntoView({
+    behavior:"smooth",block:"nearest"
+  });
+});
+
+window.addEventListener("pagehide",()=>{
+  Object.keys(urls).forEach(releaseURL);
+});
 </script>
 
 </body>
