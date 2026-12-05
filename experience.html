@@ -2,219 +2,325 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport"
-content="width=device-width,initial-scale=1.0">
 
-<title>A Moment at the Louvre | Isolo Living Memories</title>
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0,
+viewport-fit=cover">
+
+<title>Isolo Living Memories | AR Experience</title>
 
 <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+
 <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 
 <style>
-*{box-sizing:border-box}
 
-body{
-  margin:0;
-  background:#f7f4ed;
-  color:#292823;
-  font-family:Arial,sans-serif;
+:root {
+  --cream: #f7f4ed;
+  --white: #fffdf9;
+  --ink: #292823;
+  --gold: #b39765;
+  --muted: #797469;
+  --line: #ddd5c6;
 }
 
-header{
-  text-align:center;
-  padding:25px;
-  border-bottom:1px solid #d9cdb8;
+* {
+  box-sizing: border-box;
 }
 
-.logo{
-  font-family:Georgia,serif;
-  font-size:32px;
-  letter-spacing:6px;
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: Arial, sans-serif;
 }
 
-.subtitle{
-  font-size:10px;
-  letter-spacing:4px;
-  color:#a58b5c;
-  margin-top:8px;
+header {
+  text-align: center;
+  padding: 26px;
+  border-bottom: 1px solid var(--line);
 }
 
-main{
-  max-width:520px;
-  margin:auto;
-  padding:25px;
-  text-align:center;
+.logo {
+  font-family: Georgia, serif;
+  font-size: 32px;
+  letter-spacing: 6px;
 }
 
-h1{
-  font-family:Georgia,serif;
-  font-size:38px;
-  font-weight:normal;
+.subtitle {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  margin-top: 9px;
 }
 
-p{
-  font-size:14px;
-  line-height:1.7;
-  color:#797469;
+main {
+  max-width: 540px;
+  margin: auto;
+  padding: 25px;
+  text-align: center;
 }
 
-.eyebrow{
-  color:#a58b5c;
-  font-size:10px;
-  letter-spacing:3px;
-  margin-top:25px;
+h1 {
+  font-family: Georgia, serif;
+  font-size: 39px;
+  font-weight: normal;
+  line-height: 1.15;
 }
 
-.photo{
-  width:100%;
-  max-height:440px;
-  object-fit:contain;
-  display:none;
-  border:8px solid #fffdf9;
-  box-shadow:0 10px 30px #0002;
+p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
 }
 
-.panel{
-  background:#fffdf9;
-  border:1px solid #ddd5c6;
-  padding:22px;
-  margin:20px 0;
-  text-align:left;
+.eyebrow {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 25px;
 }
 
-label{
-  display:block;
-  font-size:13px;
-  margin:15px 0 8px;
+.photo {
+  width: 100%;
+  max-height: 450px;
+  object-fit: contain;
+  display: none;
+  border: 8px solid var(--white);
+  box-shadow: 0 12px 30px #0002;
 }
 
-input{
-  width:100%;
-  font-size:12px;
+.panel {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 23px;
+  margin: 25px 0;
+  text-align: left;
 }
 
-button,.button{
-  display:block;
-  width:100%;
-  border:0;
-  padding:17px;
-  background:#292823;
-  color:white;
-  font-size:14px;
-  cursor:pointer;
-  margin-top:12px;
-  text-decoration:none;
-  text-align:center;
+.panel strong {
+  font-family: Georgia, serif;
+  font-size: 20px;
+  font-weight: normal;
 }
 
-.secondary{
-  background:transparent;
-  border:1px solid #b39765;
-  color:#292823;
+label {
+  display: block;
+  font-size: 13px;
+  margin: 20px 0 9px;
 }
 
-button:disabled{
-  opacity:.45;
-  cursor:not-allowed;
+input {
+  width: 100%;
+  font-size: 12px;
 }
 
-#message{
-  font-size:13px;
-  color:#92784e;
-  overflow-wrap:anywhere;
+button, .button {
+  display: block;
+  width: 100%;
+  padding: 17px;
+  border: none;
+  background: var(--ink);
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 12px;
+  text-decoration: none;
+  text-align: center;
+  border-radius: 4px;
 }
 
-#arContainer{
-  display:none;
-  position:fixed;
-  inset:0;
-  background:#111;
-  overflow:hidden;
-  z-index:100;
+.secondary {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--ink);
 }
 
-#arContainer a-scene{
-  width:100%;
-  height:100%;
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
 }
 
-#status{
-  position:absolute;
-  top:20px;
-  left:15px;
-  right:15px;
-  background:#000b;
-  color:white;
-  padding:16px;
-  text-align:center;
-  border-radius:8px;
-  font-size:13px;
-  z-index:120;
+#message {
+  font-size: 13px;
+  color: #92784e;
+  overflow-wrap: anywhere;
 }
 
-.controls{
-  position:absolute;
-  bottom:25px;
-  left:10px;
-  right:10px;
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:8px;
-  z-index:120;
+#arContainer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #111;
+  overflow: hidden;
 }
 
-.controls button{
-  width:auto;
-  background:#f7f4ed;
-  color:#292823;
-  padding:12px 16px;
-  border-radius:5px;
+#sceneMount {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
 }
 
-#player{
-  display:none;
-  position:fixed;
-  inset:0;
-  background:#171513;
-  z-index:200;
-  padding:20px;
-  align-items:center;
-  justify-content:center;
-  flex-direction:column;
+#sceneMount a-scene {
+  width: 100%;
+  height: 100%;
 }
 
-#player video{
-  width:100%;
-  max-height:75vh;
+#status {
+  position: absolute;
+  top: max(20px, env(safe-area-inset-top));
+  left: 15px;
+  right: 15px;
+  padding: 16px;
+  background: #151515c9;
+  backdrop-filter: blur(10px);
+  color: white;
+  text-align: center;
+  border-radius: 8px;
+  font-size: 13px;
+  z-index: 120;
 }
 
-footer{
-  padding:25px;
-  text-align:center;
-  color:#a58b5c;
-  font-size:11px;
+.controls {
+  position: absolute;
+  bottom: max(25px, env(safe-area-inset-bottom));
+  left: 10px;
+  right: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  z-index: 120;
 }
+
+.controls button {
+  width: auto;
+  background: var(--cream);
+  color: var(--ink);
+  padding: 12px 16px;
+  border-radius: 5px;
+  font-size: 12px;
+  margin: 0;
+}
+
+#scanGuide {
+  position: absolute;
+  width: 62%;
+  height: 48%;
+  left: 19%;
+  top: 24%;
+  border: 2px dashed #ffffff70;
+  border-radius: 10px;
+  pointer-events: none;
+  z-index: 110;
+}
+
+#tapPlay {
+  display: none;
+  position: absolute;
+  left: 15%;
+  width: 70%;
+  top: 48%;
+  background: var(--gold);
+  color: var(--ink);
+  z-index: 130;
+  box-shadow: 0 8px 30px #0005;
+}
+
+#player {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #171513;
+  z-index: 200;
+  padding: 20px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+#player video {
+  width: 100%;
+  max-width: 900px;
+  max-height: 75vh;
+}
+
+#player button {
+  max-width: 400px;
+  background: var(--cream);
+  color: var(--ink);
+}
+
+#mediaHost {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: 2px;
+  opacity: .01;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+
+#mediaHost video {
+  width: 2px;
+  height: 2px;
+}
+
+.diagnostics {
+  margin-top: 25px;
+  text-align: left;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+#debug {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #eee9df;
+  padding: 12px;
+  line-height: 1.7;
+}
+
+footer {
+  padding: 30px;
+  text-align: center;
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
 </style>
 </head>
 
 <body>
 
 <header>
+
   <div class="logo">ISOLO</div>
-  <div class="subtitle">LIVING MEMORIES</div>
+
+  <div class="subtitle">
+    LIVING MEMORIES
+  </div>
+
 </header>
 
 <main>
 
-  <div class="eyebrow">THE TRAVEL COLLECTION</div>
+  <div class="eyebrow">
+    THE TRAVEL COLLECTION
+  </div>
 
   <h1>A Moment at the Louvre</h1>
 
   <p>Abu Dhabi · United Arab Emirates</p>
 
-  <img id="photoPreview" class="photo"
+  <img id="photoPreview"
+       class="photo"
        alt="Your Louvre memory">
 
   <p>
@@ -224,32 +330,35 @@ footer{
 
   <div class="panel">
 
-    <strong>Private prototype setup</strong>
+    <strong>Prepare your living memory</strong>
 
     <label for="photoInput">
-      01. Select memory.jpg
+      01. Select your photograph
     </label>
 
-    <input type="file" id="photoInput"
+    <input type="file"
+           id="photoInput"
            accept="image/*">
 
     <label for="videoInput">
-      02. Select memory.mp4
+      02. Select your memory video
     </label>
 
-    <input type="file" id="videoInput"
-           accept="video/mp4,video/quicktime">
+    <input type="file"
+           id="videoInput"
+           accept="video/mp4,video/quicktime,video/webm">
 
     <label for="targetInput">
-      03. Select targets.mind
+      03. Select your recognition target
     </label>
 
-    <input type="file" id="targetInput"
+    <input type="file"
+           id="targetInput"
            accept=".mind">
 
     <p>
-      Your files are selected locally.
-      This application does not upload them.
+      Your media remains on your device.
+      No photograph or video is uploaded.
     </p>
 
   </div>
@@ -263,7 +372,8 @@ footer{
   </button>
 
   <button id="watchButton"
-          class="secondary" disabled>
+          class="secondary"
+          disabled>
     Watch Without AR
   </button>
 
@@ -272,43 +382,106 @@ footer{
     Return to Isolo Living Memories
   </a>
 
+  <details class="diagnostics">
+
+    <summary>Technical diagnostics</summary>
+
+    <div id="debug">
+      Waiting for media.
+    </div>
+
+  </details>
+
 </main>
+
+<!-- Persistent video element.
+     Prepared before AR starts. -->
+
+<div id="mediaHost">
+
+  <video id="arMemoryVideo"
+         muted
+         playsinline
+         webkit-playsinline
+         preload="auto"
+         loop>
+  </video>
+
+</div>
+
+<!-- Augmented reality interface -->
 
 <div id="arContainer">
 
-  <div id="sceneMount"
-       style="position:absolute;inset:0"></div>
+  <div id="sceneMount"></div>
 
-  <div id="status">
+  <div id="scanGuide"></div>
+
+  <div id="status" role="status">
     Starting your camera...
   </div>
 
+  <button id="tapPlay">
+    Play My Memory
+  </button>
+
   <div class="controls">
-    <button id="playButton">Pause</button>
-    <button id="soundButton">Sound On</button>
-    <button id="fullscreenButton">Fullscreen</button>
-    <button id="exitButton">Exit</button>
+
+    <button id="playButton">
+      Play
+    </button>
+
+    <button id="soundButton">
+      Sound On
+    </button>
+
+    <button id="replayButton">
+      Replay
+    </button>
+
+    <button id="fullscreenButton">
+      Fullscreen
+    </button>
+
+    <button id="exitButton">
+      Exit
+    </button>
+
   </div>
 
 </div>
 
+<!-- Standard video player -->
+
 <div id="player">
+
   <video id="fullVideo"
-         controls playsinline></video>
+         controls
+         playsinline
+         webkit-playsinline
+         preload="metadata">
+  </video>
 
   <button id="returnButton">
     Return to My Memory
   </button>
+
 </div>
 
 <footer>
+
   ISOLO PRINTX<br><br>
+
   SCAN IT. RELIVE IT.
+
 </footer>
 
 <script>
 
 const $ = id => document.getElementById(id);
+
+const arVideo = $("arMemoryVideo");
+const fullVideo = $("fullVideo");
 
 let photoURL = null;
 let videoURL = null;
@@ -318,175 +491,587 @@ let imageRatio = 0;
 let videoReady = false;
 
 let scene = null;
-let arVideo = null;
+let activeSystem = null;
+let videoTexture = null;
+let videoMaterial = null;
+let videoGeometry = null;
+
 let arRunning = false;
 let starting = false;
 let targetVisible = false;
 let userPaused = false;
-let session = 0;
+let soundEnabled = false;
 
-function replaceURL(oldURL,file){
-  if(oldURL) URL.revokeObjectURL(oldURL);
-  return file ? URL.createObjectURL(file) : null;
+let session = 0;
+let textureFrame = null;
+
+let logs = [];
+
+/* ----------------------------------
+   DIAGNOSTICS
+---------------------------------- */
+
+function log(message) {
+
+  const time = new Date().toLocaleTimeString();
+
+  logs.push(time + " — " + message);
+
+  if (logs.length > 30) {
+    logs.shift();
+  }
+
+  $("debug").textContent = logs.join("\n");
+
+  console.log("[ISOLO]", message);
 }
 
-function updateReady(){
+function setStatus(message) {
+
+  $("status").textContent = message;
+
+  log(message);
+}
+
+/* ----------------------------------
+   MEDIA MANAGEMENT
+---------------------------------- */
+
+function replaceURL(oldURL, file) {
+
+  if (oldURL) {
+    URL.revokeObjectURL(oldURL);
+  }
+
+  return file
+    ? URL.createObjectURL(file)
+    : null;
+}
+
+function updateReady() {
 
   const ready = Boolean(
-    photoURL && videoURL && targetURL &&
-    imageRatio > 0 && videoReady
+    photoURL &&
+    videoURL &&
+    targetURL &&
+    imageRatio > 0 &&
+    videoReady
   );
 
   $("activateButton").disabled =
     !ready || starting || arRunning;
 
-  $("watchButton").disabled = !videoReady;
+  $("watchButton").disabled =
+    !videoReady || starting;
 
-  $("message").textContent = ready
-    ? "Your memory is ready to activate."
-    : "Select all three valid files to begin.";
+  if (starting) {
+
+    $("message").textContent =
+      "Preparing your augmented reality experience...";
+
+  } else {
+
+    $("message").textContent = ready
+      ? "Your memory is ready to activate."
+      : "Select all three valid files to begin.";
+
+  }
 }
 
-$("photoInput").addEventListener("change",e=>{
+/* ----------------------------------
+   PHOTOGRAPH
+---------------------------------- */
+
+$("photoInput").addEventListener("change", event => {
 
   imageRatio = 0;
 
   photoURL = replaceURL(
-    photoURL,e.target.files[0]
+    photoURL,
+    event.target.files[0]
   );
 
-  const img = $("photoPreview");
+  const image = $("photoPreview");
 
-  img.style.display = "none";
+  image.style.display = "none";
 
-  if(!photoURL){
+  if (!photoURL) {
+
     updateReady();
     return;
+
   }
 
-  img.onload = ()=>{
-    imageRatio =
-      img.naturalHeight / img.naturalWidth;
+  image.onload = () => {
 
-    img.style.display = "block";
+    imageRatio =
+      image.naturalHeight / image.naturalWidth;
+
+    image.style.display = "block";
+
+    log(
+      "Photograph loaded: " +
+      image.naturalWidth + " × " +
+      image.naturalHeight
+    );
+
     updateReady();
+
   };
 
-  img.onerror = ()=>{
+  image.onerror = () => {
+
     imageRatio = 0;
+
     updateReady();
+
     $("message").textContent =
       "Unable to open the photograph.";
+
   };
 
-  img.src = photoURL;
+  image.src = photoURL;
+
   updateReady();
+
 });
 
-$("videoInput").addEventListener("change",e=>{
+/* ----------------------------------
+   VIDEO
+---------------------------------- */
+
+$("videoInput").addEventListener("change", event => {
 
   videoReady = false;
 
+  arVideo.pause();
+  fullVideo.pause();
+
   videoURL = replaceURL(
-    videoURL,e.target.files[0]
+    videoURL,
+    event.target.files[0]
   );
 
-  const video = $("fullVideo");
+  if (!videoURL) {
 
-  video.pause();
+    arVideo.removeAttribute("src");
+    fullVideo.removeAttribute("src");
 
-  if(!videoURL){
-    video.removeAttribute("src");
-    video.load();
+    arVideo.load();
+    fullVideo.load();
+
     updateReady();
+
     return;
+
   }
 
-  video.onloadedmetadata = ()=>{
+  arVideo.muted = true;
+  arVideo.defaultMuted = true;
+  arVideo.playsInline = true;
+  arVideo.loop = true;
+
+  arVideo.setAttribute("muted", "");
+  arVideo.setAttribute("playsinline", "");
+  arVideo.setAttribute("webkit-playsinline", "");
+
+  arVideo.onloadedmetadata = () => {
+
     videoReady = true;
+
+    log(
+      "Video loaded: " +
+      arVideo.videoWidth + " × " +
+      arVideo.videoHeight
+    );
+
+    log(
+      "Duration: " +
+      arVideo.duration.toFixed(1) +
+      " seconds"
+    );
+
     updateReady();
+
   };
 
-  video.onerror = ()=>{
+  arVideo.onerror = () => {
+
     videoReady = false;
+
     updateReady();
+
     $("message").textContent =
-      "Unable to play this video. Try MP4.";
+      "Video cannot be played. Try an H.264 MP4 file.";
+
+    log("Video decoding error.");
+
   };
 
-  video.src = videoURL;
+  arVideo.src = videoURL;
+  fullVideo.src = videoURL;
+
+  arVideo.load();
+  fullVideo.load();
+
   updateReady();
+
 });
 
-$("targetInput").addEventListener("change",e=>{
+/* ----------------------------------
+   MINDAR TARGET
+---------------------------------- */
 
-  const file = e.target.files[0];
+$("targetInput").addEventListener("change", event => {
+
+  const file = event.target.files[0];
 
   targetURL = replaceURL(
     targetURL,
-    file && file.name.toLowerCase().endsWith(".mind")
-      ? file : null
+    file &&
+    file.name.toLowerCase().endsWith(".mind")
+      ? file
+      : null
   );
 
+  if (targetURL) {
+
+    log("Recognition target loaded.");
+
+  }
+
   updateReady();
+
 });
 
-function waitForEvent(element,event,timeout){
+/* ----------------------------------
+   WAIT FOR EVENTS
+---------------------------------- */
 
-  return new Promise((resolve,reject)=>{
+function waitForEvent(
+  element,
+  eventName,
+  timeout = 25000
+) {
 
-    const timer = setTimeout(()=>{
-      element.removeEventListener(event,handler);
-      reject(new Error("Timed out: "+event));
-    },timeout);
+  return new Promise((resolve, reject) => {
 
-    function handler(){
+    const timer = setTimeout(() => {
+
+      element.removeEventListener(
+        eventName,
+        handler
+      );
+
+      reject(
+        new Error("Timed out: " + eventName)
+      );
+
+    }, timeout);
+
+    function handler(event) {
+
       clearTimeout(timer);
-      resolve();
+
+      resolve(event);
+
     }
 
     element.addEventListener(
-      event,handler,{once:true}
+      eventName,
+      handler,
+      { once: true }
     );
+
   });
+
 }
 
-async function startAR(){
+/* ----------------------------------
+   VIDEO TEXTURE
+---------------------------------- */
 
-  if(starting || arRunning) return;
+function createVideoMesh(target) {
 
-  if(!window.isSecureContext ||
-     !navigator.mediaDevices?.getUserMedia){
+  const THREE = AFRAME.THREE;
+
+  videoTexture = new THREE.VideoTexture(arVideo);
+
+  videoTexture.minFilter = THREE.LinearFilter;
+  videoTexture.magFilter = THREE.LinearFilter;
+  videoTexture.generateMipmaps = false;
+
+  if (THREE.SRGBColorSpace !== undefined) {
+
+    videoTexture.colorSpace =
+      THREE.SRGBColorSpace;
+
+  } else if (THREE.sRGBEncoding !== undefined) {
+
+    videoTexture.encoding =
+      THREE.sRGBEncoding;
+
+  }
+
+  /*
+    Preserve the video's proportions
+    by cropping it to fill the photograph.
+  */
+
+  const videoAspect =
+    arVideo.videoWidth /
+    arVideo.videoHeight;
+
+  const photoAspect = 1 / imageRatio;
+
+  if (videoAspect > photoAspect) {
+
+    const crop = photoAspect / videoAspect;
+
+    videoTexture.repeat.set(crop, 1);
+
+    videoTexture.offset.set(
+      (1 - crop) / 2,
+      0
+    );
+
+  } else if (videoAspect < photoAspect) {
+
+    const crop = videoAspect / photoAspect;
+
+    videoTexture.repeat.set(1, crop);
+
+    videoTexture.offset.set(
+      0,
+      (1 - crop) / 2
+    );
+
+  }
+
+  videoMaterial = new THREE.MeshBasicMaterial({
+
+    map: videoTexture,
+
+    side: THREE.DoubleSide,
+
+    toneMapped: false
+
+  });
+
+  videoGeometry = new THREE.PlaneGeometry(
+    1,
+    imageRatio
+  );
+
+  const mesh = new THREE.Mesh(
+    videoGeometry,
+    videoMaterial
+  );
+
+  mesh.position.z = 0.01;
+
+  target.setObject3D("memory-video", mesh);
+
+  log("AR video texture created.");
+
+}
+
+/* ----------------------------------
+   CONTINUOUS TEXTURE UPDATES
+---------------------------------- */
+
+function updateVideoTexture() {
+
+  if (
+    videoTexture &&
+    arVideo.readyState >= 2 &&
+    !arVideo.paused
+  ) {
+
+    videoTexture.needsUpdate = true;
+
+  }
+
+  if (arRunning || starting) {
+
+    textureFrame = requestAnimationFrame(
+      updateVideoTexture
+    );
+
+  }
+
+}
+
+/* ----------------------------------
+   PLAYBACK
+---------------------------------- */
+
+async function playMemory() {
+
+  if (!targetVisible) {
+
+    setStatus(
+      "Point your camera at the photograph."
+    );
+
+    return;
+
+  }
+
+  userPaused = false;
+
+  arVideo.muted = !soundEnabled;
+
+  try {
+
+    await arVideo.play();
+
+    if (!targetVisible || userPaused) {
+
+      arVideo.pause();
+      return;
+
+    }
+
+    $("tapPlay").style.display = "none";
+
+    $("playButton").textContent = "Pause";
+
+    setStatus("Your memory is alive.");
+
+    log("Inline AR video playback started.");
+
+  } catch (error) {
+
+    log(
+      "Playback blocked: " + error.message
+    );
+
+    $("tapPlay").style.display = "block";
+
+    $("playButton").textContent = "Play";
+
+    setStatus(
+      "Memory recognised. Tap Play My Memory."
+    );
+
+  }
+
+}
+
+/* ----------------------------------
+   START AR
+---------------------------------- */
+
+async function startAR() {
+
+  if (starting || arRunning) return;
+
+  if (
+    !window.isSecureContext ||
+    !navigator.mediaDevices?.getUserMedia
+  ) {
 
     $("message").textContent =
       "Camera access requires HTTPS and a compatible browser.";
 
     return;
+
   }
 
-  if(!window.AFRAME){
+  if (!window.AFRAME) {
+
     $("message").textContent =
-      "AR libraries could not load. Check your internet.";
+      "AR libraries could not load. Check your internet connection.";
+
     return;
+
   }
 
   starting = true;
+
   const currentSession = ++session;
+
+  targetVisible = false;
+  userPaused = false;
+  soundEnabled = false;
 
   updateReady();
 
   $("arContainer").style.display = "block";
-  $("status").textContent = "Starting your camera...";
+  $("scanGuide").style.display = "block";
+  $("tapPlay").style.display = "none";
 
-  targetVisible = false;
-  userPaused = false;
+  $("soundButton").textContent = "Sound On";
+  $("playButton").textContent = "Play";
 
-  try{
+  setStatus("Preparing your living memory...");
+
+  /*
+    IMPORTANT:
+
+    Start the actual AR video immediately
+    during the activation button gesture.
+
+    Keep it playing silently until the
+    AR camera is ready. This helps avoid
+    mobile autoplay restrictions.
+  */
+
+  arVideo.muted = true;
+  arVideo.defaultMuted = true;
+  arVideo.playsInline = true;
+
+  try {
+
+    arVideo.currentTime = 0;
+
+  } catch (_) {}
+
+  let primingPromise;
+
+  try {
+
+    primingPromise = arVideo.play();
+
+    if (primingPromise) {
+
+      primingPromise
+        .then(() => {
+
+          log("Video primed successfully.");
+
+        })
+        .catch(error => {
+
+          log(
+            "Video priming blocked: " +
+            error.message
+          );
+
+        });
+
+    }
+
+  } catch (error) {
+
+    log(
+      "Video preparation error: " +
+      error.message
+    );
+
+  }
+
+  try {
 
     scene = document.createElement("a-scene");
 
-    scene.setAttribute("embedded","");
-    scene.setAttribute("vr-mode-ui","enabled: false");
+    scene.setAttribute("embedded", "");
+
+    scene.setAttribute(
+      "vr-mode-ui",
+      "enabled: false"
+    );
 
     scene.setAttribute(
       "device-orientation-permission-ui",
@@ -495,261 +1080,471 @@ async function startAR(){
 
     scene.setAttribute(
       "renderer",
-      "colorManagement: true; alpha: true"
+      "alpha: true; colorManagement: true"
     );
 
     scene.setAttribute(
+
       "mindar-image",
-      "imageTargetSrc: "+targetURL+
-      "; autoStart: false"+
-      "; uiLoading: no"+
-      "; uiScanning: no"+
-      "; uiError: no"
+
+      "imageTargetSrc: " + targetURL +
+      "; autoStart: false" +
+      "; uiLoading: no" +
+      "; uiScanning: no" +
+      "; uiError: no" +
+      "; filterMinCF: 0.0001" +
+      "; filterBeta: 0.001"
+
     );
 
-    const assets = document.createElement("a-assets");
-
-    assets.setAttribute("timeout","10000");
-
-    arVideo = document.createElement("video");
-
-    arVideo.id = "arMemoryVideo";
-    arVideo.src = videoURL;
-    arVideo.muted = true;
-    arVideo.playsInline = true;
-    arVideo.preload = "auto";
-
-    arVideo.setAttribute("playsinline","");
-    arVideo.setAttribute("webkit-playsinline","");
-
-    assets.appendChild(arVideo);
-    scene.appendChild(assets);
-
-    const camera = document.createElement("a-camera");
-
-    camera.setAttribute("position","0 0 0");
+    const camera =
+      document.createElement("a-camera");
 
     camera.setAttribute(
-      "look-controls","enabled: false"
+      "position",
+      "0 0 0"
+    );
+
+    camera.setAttribute(
+      "look-controls",
+      "enabled: false"
     );
 
     scene.appendChild(camera);
 
-    const target = document.createElement("a-entity");
+    const target =
+      document.createElement("a-entity");
 
     target.setAttribute(
-      "mindar-image-target","targetIndex: 0"
+      "mindar-image-target",
+      "targetIndex: 0"
     );
 
-    const plane = document.createElement("a-video");
-
-    plane.setAttribute("src","#arMemoryVideo");
-    plane.setAttribute("width","1");
-    plane.setAttribute("height",String(imageRatio));
-    plane.setAttribute("position","0 0 0.01");
-    plane.setAttribute("material","shader: flat");
-
-    target.appendChild(plane);
     scene.appendChild(target);
 
-    target.addEventListener("targetFound",()=>{
+    /* Photograph recognised */
 
-      if(currentSession !== session) return;
+    target.addEventListener(
+      "targetFound",
+      async () => {
 
-      targetVisible = true;
+        if (currentSession !== session) {
+          return;
+        }
 
-      $("status").textContent =
-        "Your memory is unlocked.";
+        targetVisible = true;
 
-      if(!userPaused){
+        $("scanGuide").style.display = "none";
 
-        arVideo.play().catch(()=>{
+        setStatus(
+          "Bringing your memory to life..."
+        );
 
-          $("status").textContent =
-            "Memory found. Tap Play.";
+        if (!userPaused) {
 
-          $("playButton").textContent = "Play";
-        });
+          await playMemory();
+
+        }
+
       }
-    });
+    );
 
-    target.addEventListener("targetLost",()=>{
+    /* Photograph removed */
 
-      if(currentSession !== session) return;
+    target.addEventListener(
+      "targetLost",
+      () => {
 
-      targetVisible = false;
-      arVideo.pause();
+        if (currentSession !== session) {
+          return;
+        }
 
-      $("status").textContent =
-        "Point your camera back at the photograph.";
-    });
+        targetVisible = false;
 
-    arVideo.addEventListener("play",()=>{
-      $("playButton").textContent = "Pause";
-    });
+        arVideo.pause();
 
-    arVideo.addEventListener("pause",()=>{
-      $("playButton").textContent = "Play";
-    });
+        $("tapPlay").style.display = "none";
 
-    $("soundButton").textContent = "Sound On";
+        $("scanGuide").style.display = "block";
 
-    const loaded = waitForEvent(scene,"loaded",25000);
+        setStatus(
+          "Point your camera back at the photograph."
+        );
+
+      }
+    );
+
+    const loaded = waitForEvent(
+      scene,
+      "loaded",
+      25000
+    );
 
     $("sceneMount").appendChild(scene);
 
     await loaded;
 
-    if(currentSession !== session) return;
+    if (currentSession !== session) return;
 
-    const system =
+    createVideoMesh(target);
+
+    activeSystem =
       scene.systems["mindar-image-system"];
 
-    if(!system){
-      throw new Error("MindAR could not initialise.");
+    if (!activeSystem) {
+
+      throw new Error(
+        "MindAR could not initialise."
+      );
+
     }
 
-    const ready = waitForEvent(scene,"arReady",30000);
+    const localSystem = activeSystem;
+
+    setStatus("Starting your camera...");
+
+    const ready = waitForEvent(
+      scene,
+      "arReady",
+      30000
+    );
 
     await Promise.all([
-      Promise.resolve(system.start()),
+
+      Promise.resolve(localSystem.start()),
+
       ready
+
     ]);
 
-    if(currentSession !== session){
-      system.stop();
+    if (currentSession !== session) {
+
+      try {
+
+        localSystem.stop();
+
+      } catch (_) {}
+
       return;
+
     }
 
     arRunning = true;
 
-    $("status").textContent = targetVisible
-      ? "Your memory is unlocked."
-      : "Point your camera at your Louvre photograph.";
+    /*
+      If no photograph has been detected,
+      pause the prepared video and return
+      it to the beginning.
+    */
 
-  }catch(err){
+    if (!targetVisible) {
 
-    if(currentSession !== session) return;
+      arVideo.pause();
 
-    console.error(err);
+      arVideo.currentTime = 0;
+
+    }
+
+    updateVideoTexture();
+
+    setStatus(
+
+      targetVisible
+
+        ? "Your memory is alive."
+
+        : "Point your camera at your photograph."
+
+    );
+
+    log("AR camera successfully initialised.");
+
+  } catch (error) {
+
+    if (currentSession !== session) return;
+
+    log("AR error: " + error.message);
 
     closeAR();
 
     $("message").textContent =
-      "Unable to start AR. Check camera permissions, "+
-      "internet connection and targets.mind. "+
-      err.message;
 
-  }finally{
+      "Unable to start AR. Check camera permissions, " +
 
-    if(currentSession === session){
+      "internet connection and the recognition target. " +
+
+      error.message;
+
+  } finally {
+
+    if (currentSession === session) {
+
       starting = false;
+
       updateReady();
+
     }
+
   }
+
 }
 
-function closeAR(){
+/* ----------------------------------
+   STOP AR
+---------------------------------- */
+
+function closeAR() {
 
   session++;
 
-  if(arVideo) arVideo.pause();
+  arVideo.pause();
 
-  if(scene){
+  if (textureFrame !== null) {
 
-    try{
-      scene.systems["mindar-image-system"]?.stop();
-    }catch(err){
-      console.error(err);
+    cancelAnimationFrame(textureFrame);
+
+    textureFrame = null;
+
+  }
+
+  if (activeSystem) {
+
+    try {
+
+      activeSystem.stop();
+
+    } catch (error) {
+
+      log("Camera stop: " + error.message);
+
     }
 
+  }
+
+  if (videoTexture) {
+
+    videoTexture.dispose();
+
+    videoTexture = null;
+
+  }
+
+  if (videoMaterial) {
+
+    videoMaterial.dispose();
+
+    videoMaterial = null;
+
+  }
+
+  if (videoGeometry) {
+
+    videoGeometry.dispose();
+
+    videoGeometry = null;
+
+  }
+
+  if (scene) {
+
     scene.remove();
+
   }
 
   $("sceneMount").replaceChildren();
 
   scene = null;
-  arVideo = null;
+  activeSystem = null;
+
   arRunning = false;
   starting = false;
   targetVisible = false;
 
+  $("tapPlay").style.display = "none";
+
   $("arContainer").style.display = "none";
 
   updateReady();
+
 }
+
+/* ----------------------------------
+   VIDEO EVENT LISTENERS
+---------------------------------- */
+
+arVideo.addEventListener("play", () => {
+
+  $("playButton").textContent = "Pause";
+
+});
+
+arVideo.addEventListener("pause", () => {
+
+  $("playButton").textContent = "Play";
+
+});
+
+arVideo.addEventListener("playing", () => {
+
+  log("Video is playing.");
+
+});
+
+arVideo.addEventListener("waiting", () => {
+
+  log("Video buffering.");
+
+});
+
+arVideo.addEventListener("stalled", () => {
+
+  log("Video playback stalled.");
+
+});
+
+/* ----------------------------------
+   CUSTOMER CONTROLS
+---------------------------------- */
 
 $("activateButton").onclick = startAR;
 
 $("exitButton").onclick = closeAR;
 
-$("playButton").onclick = ()=>{
+$("tapPlay").onclick = playMemory;
 
-  if(!arVideo) return;
+$("playButton").onclick = () => {
 
-  if(arVideo.paused){
+  if (arVideo.paused) {
 
-    userPaused = false;
+    playMemory();
 
-    if(!targetVisible){
-      $("status").textContent =
-        "Find your photograph to resume.";
-      return;
-    }
+  } else {
 
-    arVideo.play().catch(()=>{
-      $("status").textContent =
-        "Unable to play. Try fullscreen.";
-    });
-
-  }else{
     userPaused = true;
+
     arVideo.pause();
+
+    setStatus("Your memory is paused.");
+
   }
+
 };
 
-$("soundButton").onclick = ()=>{
+$("soundButton").onclick = async () => {
 
-  if(!arVideo) return;
+  soundEnabled = !soundEnabled;
 
-  arVideo.muted = !arVideo.muted;
+  arVideo.muted = !soundEnabled;
 
   $("soundButton").textContent =
-    arVideo.muted ? "Sound On" : "Sound Off";
+
+    soundEnabled
+
+      ? "Sound Off"
+
+      : "Sound On";
+
+  if (targetVisible && !userPaused) {
+
+    await playMemory();
+
+  }
+
 };
 
-function openVideo(){
+$("replayButton").onclick = () => {
 
-  const time = arVideo?.currentTime || 0;
+  arVideo.currentTime = 0;
+
+  userPaused = false;
+
+  if (targetVisible) {
+
+    playMemory();
+
+  }
+
+};
+
+/* ----------------------------------
+   STANDARD VIDEO PLAYER
+---------------------------------- */
+
+function openVideo() {
+
+  const currentTime = arVideo.currentTime || 0;
 
   closeAR();
 
   $("player").style.display = "flex";
 
-  const video = $("fullVideo");
+  if (fullVideo.readyState >= 1) {
 
-  if(video.readyState >= 1){
-    video.currentTime = time;
+    fullVideo.currentTime = currentTime;
+
   }
 
-  video.play().catch(()=>{});
+  fullVideo.play().catch(error => {
+
+    log(
+      "Fullscreen playback: " +
+      error.message
+    );
+
+  });
+
 }
 
 $("watchButton").onclick = openVideo;
 
 $("fullscreenButton").onclick = openVideo;
 
-$("returnButton").onclick = ()=>{
+$("returnButton").onclick = () => {
 
-  $("fullVideo").pause();
+  fullVideo.pause();
+
   $("player").style.display = "none";
+
 };
 
-window.addEventListener("pagehide",()=>{
+/* ----------------------------------
+   PAGE CLEANUP
+---------------------------------- */
+
+window.addEventListener("pagehide", () => {
 
   closeAR();
-  $("fullVideo").pause();
+
+  fullVideo.pause();
+
 });
+
+document.addEventListener(
+  "visibilitychange",
+  () => {
+
+    if (document.hidden) {
+
+      arVideo.pause();
+
+      fullVideo.pause();
+
+    } else if (
+      arRunning &&
+      targetVisible &&
+      !userPaused
+    ) {
+
+      playMemory();
+
+    }
+
+  }
+);
+
+updateReady();
+
+log("Isolo Living Memories AR V2.1 ready.");
 
 </script>
 
